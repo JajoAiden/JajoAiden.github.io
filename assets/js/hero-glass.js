@@ -24,7 +24,7 @@
 
     const PALETTES = {
         dark: {
-            base: '#08090B',
+            base: '#0A0C0E',
             teal: [38, 78, 98],
             navy: [14, 24, 31],
             glow: [150, 146, 138],
@@ -34,12 +34,12 @@
             shine: 0.2
         },
         light: {
-            base: '#EFE7DA',
-            teal: [150, 186, 206],
-            navy: [214, 222, 226],
+            base: '#F2F3F2',
+            teal: [160, 192, 206],
+            navy: [222, 228, 231],
             glow: [255, 255, 255],
-            band: [214, 112, 52],
-            core: [240, 150, 90],
+            band: [212, 98, 34],
+            core: [236, 138, 72],
             edgeA: 0.16,
             shine: 0.55
         }
@@ -170,11 +170,31 @@
         ctx.globalCompositeOperation = 'source-over';
     }
 
+    let fade = null, fadeFor = '';
+    function makeFade() {
+        // the bottom 45% eases into the page background along a smoothstep curve
+        const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || P.base;
+        const hex = bg.replace('#', '');
+        const rgb = [0, 2, 4].map(i => parseInt(hex.length === 3 ? hex[i / 2] + hex[i / 2] : hex.slice(i, i + 2), 16));
+        const start = H * 0.55;
+        fade = ctx.createLinearGradient(0, start, 0, H);
+        for (let k = 0; k <= 16; k++) {
+            const x = k / 16;
+            const a = x * x * (3 - 2 * x);
+            fade.addColorStop(x, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a.toFixed(3)})`);
+        }
+        fadeFor = W + 'x' + H + bg;
+    }
+
     function draw() {
         paintField(t);
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
         paintGlass(t);
+        const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+        if (!fade || fadeFor !== W + 'x' + H + bg) makeFade();
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, H * 0.55, W, H * 0.45 + 1);
     }
 
     function frame(now) {
@@ -200,7 +220,7 @@
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => { setup(); draw(); }, 150);
     });
-    document.addEventListener('themechange', () => { P = pick(); makeRibPattern(); draw(); });
+    document.addEventListener('themechange', () => { P = pick(); makeRibPattern(); fade = null; draw(); });
 
     if (!reduceMotion) {
         new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(canvas);

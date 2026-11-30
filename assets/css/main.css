@@ -1021,22 +1021,12 @@ a:focus-visible, button:focus-visible {
    Hero edge: blur and fade into the page (no hard line)
    ========================================================= */
 :root .hero { background: none; }
-.hero-glass {
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
-            mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
-}
-.hero::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 38%;
-    z-index: -1;
-    pointer-events: none;
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
-    background: linear-gradient(180deg, transparent 0%, var(--bg) 100%);
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 60%);
-            mask-image: linear-gradient(180deg, transparent 0%, #000 60%);
+.hero-glass { -webkit-mask-image: none; mask-image: none; }
+.hero::after { content: none; }
+/* the text scrim must not end in a visible edge either */
+:root .hero-scrim { background: radial-gradient(60% 55% at 22% 45%, rgba(10, 12, 14, 0.5) 0%, rgba(10, 12, 14, 0.18) 55%, rgba(10, 12, 14, 0) 80%); }
+@media (max-width: 700px) {
+    :root .hero-scrim { background: linear-gradient(180deg, rgba(10, 12, 14, 0) 0%, rgba(10, 12, 14, 0.25) 30%, rgba(10, 12, 14, 0.45) 55%, rgba(10, 12, 14, 0) 100%); }
 }
 
 /* =========================================================
@@ -1127,3 +1117,80 @@ a:focus-visible, button:focus-visible {
 :root .contact-actions { justify-content: flex-start; }
 @media (max-width: 520px) { :root .contact-actions { align-items: stretch; } }
 :root .btn-glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: none; }
+
+/* =========================================================
+   Type + color, matched to the glass hero (both themes)
+   One family for headings (Inter Tight, set tight and light,
+   like the reference), Inter for reading. No serif.
+   Colors: cool neutrals for text, copper for emphasis,
+   teal-blue only as a quiet secondary.
+   ========================================================= */
+:root { --font-display: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); }
+:root .hero-title { font-weight: 500; letter-spacing: -0.045em; }
+:root .section-title, :root .contact-title, :root .feature-title { font-weight: 500; letter-spacing: -0.035em; }
+:root .work-title, :root .job h3, :root .next-card h3, :root .toolkit h3, :root .glass-card h3 { font-weight: 500; letter-spacing: -0.015em; }
+:root .kpi dd, :root .work-figure, :root .viz-ring span { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.03em; }
+:root .hero-tagline, :root .feature-sub {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+}
+:root .hero-tagline { color: var(--muted); }
+:root .hero-cursor { background: var(--copper); }
+:root .eyebrow { color: var(--faint); }
+:root .eyebrow b { font-family: var(--font-body); font-weight: 600; color: var(--copper); }
+:root .hero-badge { color: var(--muted); }
+:root .hero-badge svg { color: var(--copper); }
+:root .hero .btn-secondary { color: var(--text); border-color: var(--line); }
+:root .hero .btn-secondary:hover { background: var(--glass-hi); color: var(--text); border-color: var(--faint); }
+:root .work-card--sky { --accent: var(--sky); }
+:root .job-org { color: var(--copper) !important; }
+:root .pill--sky { color: var(--faint); }
+:root .k-chat { background: var(--copper); }
+:root .k-solo { background: var(--sky); }
+:root .nav-logo { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; }
+
+/* Light mode: cool off-white instead of cream, same copper + teal */
+[data-theme="light"] {
+    --bg:          #F2F3F2;
+    --bg-raise:    #FFFFFF;
+    --text:        #0E1215;
+    --muted:       #4A5359;
+    --faint:       #7A8388;
+    --line:        rgba(14, 18, 21, 0.1);
+    --glass:       rgba(255, 255, 255, 0.6);
+    --glass-hi:    rgba(255, 255, 255, 0.85);
+    --copper:      #C4531A;
+    --copper-soft: #A8461A;
+    --cream:       #F2F3F2;
+    --paper:       #FFFFFF;
+    --espresso:    #0E1215;
+    --espresso-80: #1F272D;
+    --ink:         #0E1215;
+    --ink-soft:    #4A5359;
+    --clay:        #C4531A;
+    --tan:         #8E979C;
+    --tan-soft:    #DCE1E3;
+    --sky:         #6E9BB2;
+    --sky-deep:    #2F6F8C;
+    --sky-ink:     #0E2A38;
+    color-scheme: light;
+}
+[data-theme="light"] .hero-title { color: var(--text); }
+[data-theme="light"] .hero .btn-primary { background: var(--text); color: #fff; }
+[data-theme="light"] .hero-scrim { background: radial-gradient(60% 55% at 22% 45%, rgba(242, 243, 242, 0.75) 0%, rgba(242, 243, 242, 0.3) 55%, rgba(242, 243, 242, 0) 80%); }
+@media (max-width: 700px) {
+    [data-theme="light"] .hero-scrim { background: linear-gradient(180deg, rgba(242, 243, 242, 0) 0%, rgba(242, 243, 242, 0.35) 30%, rgba(242, 243, 242, 0.6) 55%, rgba(242, 243, 242, 0) 100%); }
+}
+[data-theme="light"] .nav.on-dark { background: rgba(255, 255, 255, 0.72); border-color: var(--line); }
+[data-theme="light"] .nav.is-scrolled { background: rgba(255, 255, 255, 0.9) !important; }
+[data-theme="light"] .nav.on-dark .nav-link:hover,
+[data-theme="light"] .nav.on-dark .nav-link.is-active { background: rgba(14, 18, 21, 0.06); color: var(--text); }
+[data-theme="light"] .nav.on-dark .nav-link-cta { background: var(--text); color: #fff !important; }
+[data-theme="light"] .viz-bars i { background: linear-gradient(180deg, var(--copper) 0%, rgba(196, 83, 26, 0.35) 100%); }
+[data-theme="light"] .gantt-bar--work { background: linear-gradient(90deg, rgba(196, 83, 26, 0.4), var(--copper)); }
+[data-theme="light"] .gantt-bar--edu { background: var(--sky-deep); }
+[data-theme="light"] .gantt-bar--edu-past { background: linear-gradient(90deg, rgba(47, 111, 140, 0.35), rgba(47, 111, 140, 0.8)); }
+[data-theme="light"] .about-portrait { border: 0; box-shadow: none; }

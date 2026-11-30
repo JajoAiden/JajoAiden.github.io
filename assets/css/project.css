@@ -23,7 +23,7 @@
     --radius-sm: 10px;
     --radius-pill: 999px;
 
-    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -978,3 +978,21 @@ html { background-color: var(--color-bg); }
     .theme-toggle { position: absolute; top: 0.7rem; right: 0.9rem; width: 34px; height: 34px; }
     .portfolio-nav .nav-container { position: relative; }
 }
+
+
+/* Light mode, matched to the homepage: cool off-white, copper accent */
+[data-theme="light"] {
+    --color-bg: #F2F3F2;
+    --color-text: #0E1215;
+    --color-text-light: #4A5359;
+    --color-accent: #C4531A;
+    --color-accent-hover: #A8461A;
+    --color-border: rgba(14, 18, 21, 0.1);
+    --color-white: #FFFFFF;
+    --color-sky-deep: #2F6F8C;
+    --glass-surface: rgba(255, 255, 255, 0.6);
+    --glass-surface-strong: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(14, 18, 21, 0.1);
+}
+[data-theme="light"] .ambient-blob { opacity: 0.18; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.03em; }
