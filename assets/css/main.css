@@ -1016,3 +1016,114 @@ a:focus-visible, button:focus-visible {
 :root:not([data-theme="light"]) .ambient-stroke--sky  { background: #E2661C; opacity: 0.07; }
 :root:not([data-theme="light"]) .hero-tagline { color: #C9D2D6; }
 :root:not([data-theme="light"]) .stud-tip { color: #0E2A38; }
+
+/* =========================================================
+   Hero edge: blur and fade into the page (no hard line)
+   ========================================================= */
+:root .hero { background: none; }
+.hero-glass {
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 38%;
+    z-index: -1;
+    pointer-events: none;
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    background: linear-gradient(180deg, transparent 0%, var(--bg) 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 60%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 60%);
+}
+
+/* =========================================================
+   Flat, editorial pass: no boxes, glows, pills or tilt below
+   the hero. Sections are separated by space and thin rules.
+   ========================================================= */
+:root .ambient { display: none; }
+:root .eyebrow::after { display: none; }
+
+/* hero furniture: text, not chips */
+:root .hero-badge { background: none; border: 0; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; letter-spacing: 0.02em; }
+:root .hero-live { background: none; border: 0; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 0; }
+:root .hero-live:hover { background: none; }
+
+/* every former card becomes plain content */
+:root .glass-card,
+:root .work-card,
+:root .gantt,
+:root .contact-panel,
+:root .feature {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 0;
+    overflow: visible;
+}
+:root .glass-card:hover, :root .work-card:hover, :root .job:hover, :root .next-card:hover { transform: none; box-shadow: none; }
+
+/* tags: quiet text with dots between */
+:root .project-tags { gap: 0.25rem 0.6rem; }
+:root .tag, :root .feature .tag { background: none; border: 0; padding: 0; border-radius: 0; color: var(--faint); font-size: 0.82rem; }
+:root .tag + .tag::before { content: "·"; margin-right: 0.6rem; color: var(--faint); }
+:root .pill--copper { background: none; color: var(--copper); padding: 0; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; }
+:root .pill--ghost { border: 0; padding: 0; color: var(--faint); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; }
+:root .pill--sky { background: none; border: 0; padding: 0; color: var(--sky); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; }
+
+/* About: figures on a single rule */
+:root .kpis { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; gap: 0; box-shadow: none; }
+:root .kpi { background: none; padding: 1.6rem 1.5rem 0 0; }
+:root .about-portrait { border-radius: 16px; border: 0; box-shadow: none; }
+
+/* Work: Mizavo as a feature row, then three columns */
+:root .feature { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3rem 0; margin-bottom: 3rem; color: var(--text); }
+:root .feature-title { color: var(--text); }
+:root .feature-desc { color: var(--muted); }
+:root .feature-sub { color: var(--copper-soft); }
+:root .feature-link { background: none; padding: 0; border-radius: 0; color: var(--copper); }
+:root .feature-link:hover { background: none; transform: none; text-decoration: underline; text-underline-offset: 4px; }
+:root .feature-shot, :root .feature:hover .feature-shot { transform: none; box-shadow: none; border-radius: 12px; border: 1px solid var(--line); }
+:root .work-grid { gap: 3rem; }
+:root .work-card { border-top: 1px solid var(--line); padding-top: 1.75rem; }
+:root .work-card:hover .work-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+:root .viz { background: none; border: 0; border-radius: 0; height: 88px; margin-bottom: 1.4rem; }
+:root .viz-bars { padding: 0; }
+:root .viz-bars::after { left: 0; right: 0; }
+:root .viz-bars i { border-radius: 3px 3px 0 0; box-shadow: none !important; }
+:root .viz-ring { justify-content: flex-start; }
+:root .viz-ring svg { width: 84px; height: 84px; }
+:root .viz-ring span { left: 0; width: 84px; text-align: center; font-size: 1.25rem; }
+:root .ring-fill { filter: none; }
+:root .viz-compare { padding: 0; }
+:root .cmp--hi b::after { box-shadow: none; }
+:root .work-caption { border-bottom: 0; padding-bottom: 0; margin-bottom: 1rem; }
+
+/* Journey: the timeline sits on hairlines, no panel */
+:root .gantt { margin-bottom: 3.5rem; }
+:root .gantt-bar--now, :root .gantt-bar--edu { box-shadow: none; }
+:root .job { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+:root .exp-grid { gap: 2.5rem; }
+:root .toolkit--wide { border-top: 1px solid var(--line); padding-top: 1.6rem; margin-top: 3rem; }
+:root .skill { border: 0; padding: 0; color: var(--muted); font-size: 0.9rem; }
+:root .skill + .skill::before { content: "·"; margin-right: 0.6rem; color: var(--faint); }
+:root .skills-grid { gap: 0.3rem 0.6rem; }
+
+/* Next: three plain columns */
+:root .next-card { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+:root .next-icon { display: none; }
+:root .next-top { margin-bottom: 0.9rem; }
+
+/* Contact: big type on the page, no panel */
+:root .contact-panel { text-align: left; border-top: 1px solid var(--line); padding-top: 3.5rem; }
+:root .contact-panel::before { display: none; }
+:root .contact-panel .eyebrow { justify-content: flex-start; }
+:root .contact-intro { margin-left: 0; }
+:root .contact-actions { justify-content: flex-start; }
+@media (max-width: 520px) { :root .contact-actions { align-items: stretch; } }
+:root .btn-glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: none; }

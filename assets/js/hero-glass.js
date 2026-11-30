@@ -30,8 +30,8 @@
             glow: [150, 146, 138],
             band: [226, 102, 28],
             core: [255, 140, 60],
-            edge: 'rgba(0, 0, 0, 0.42)',
-            hi: 'rgba(255, 255, 255, 0.055)'
+            edgeA: 0.62,
+            shine: 0.2
         },
         light: {
             base: '#EFE7DA',
@@ -40,8 +40,8 @@
             glow: [255, 255, 255],
             band: [214, 112, 52],
             core: [240, 150, 90],
-            edge: 'rgba(60, 40, 25, 0.16)',
-            hi: 'rgba(255, 255, 255, 0.35)'
+            edgeA: 0.16,
+            shine: 0.55
         }
     };
     const pick = () => PALETTES[document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'];
@@ -55,16 +55,22 @@
     const rgba = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
 
     function makeRibPattern() {
+        // one flute in cross-section: dark curved edges, a crisp shine line,
+        // a soft body highlight and a faint bounce light on the far side
         const r = document.createElement('canvas');
         r.width = RIB; r.height = 4;
         const g = r.getContext('2d');
         const grad = g.createLinearGradient(0, 0, RIB, 0);
-        grad.addColorStop(0, P.edge);
-        grad.addColorStop(0.18, 'rgba(0, 0, 0, 0)');
-        grad.addColorStop(0.62, 'rgba(0, 0, 0, 0)');
-        grad.addColorStop(0.78, P.hi);
-        grad.addColorStop(0.92, 'rgba(0, 0, 0, 0)');
-        grad.addColorStop(1, P.edge);
+        const S = P.shine;
+        grad.addColorStop(0.00, `rgba(0, 0, 0, ${P.edgeA})`);
+        grad.addColorStop(0.07, `rgba(255, 255, 255, ${S * 0.9})`);   // crisp rim highlight
+        grad.addColorStop(0.12, `rgba(0, 0, 0, ${P.edgeA * 0.35})`);
+        grad.addColorStop(0.30, 'rgba(255, 255, 255, 0)');
+        grad.addColorStop(0.40, `rgba(255, 255, 255, ${S * 0.55})`);  // soft body shine
+        grad.addColorStop(0.50, 'rgba(255, 255, 255, 0)');
+        grad.addColorStop(0.78, 'rgba(0, 0, 0, 0)');
+        grad.addColorStop(0.90, `rgba(0, 0, 0, ${P.edgeA * 0.55})`);
+        grad.addColorStop(1.00, `rgba(0, 0, 0, ${P.edgeA})`);
         g.fillStyle = grad;
         g.fillRect(0, 0, RIB, 4);
         ribPattern = ctx.createPattern(r, 'repeat');
@@ -116,8 +122,8 @@
         // diagonal copper band, sliding slowly across its own width
         fctx.save();
         const tall = H > W; // phones: lift the band so it crosses the screen
-        fctx.translate(FW * ((tall ? 0.62 : 0.74) + 0.05 * s(time * 0.035)), FH * ((tall ? 0.6 : 0.78) + 0.05 * c(time * 0.03)));
-        fctx.rotate((tall ? -1.0 : -0.62) + 0.06 * s(time * 0.025));
+        fctx.translate(FW * ((tall ? 0.62 : 0.74) + 0.09 * s(time * 0.035)), FH * ((tall ? 0.6 : 0.78) + 0.07 * c(time * 0.03)));
+        fctx.rotate((tall ? -1.0 : -0.62) + 0.1 * s(time * 0.025));
         const bw = FH * (0.42 + 0.06 * s(time * 0.05));
         g = fctx.createLinearGradient(0, -bw / 2, 0, bw / 2);
         g.addColorStop(0, rgba(P.band, 0));
@@ -137,15 +143,31 @@
         for (let i = 0; i < ribs; i++) {
             const dx = i * RIB;
             const centre = (dx + RIB / 2) * scaleX;
-            // each rib sees a wider slice than it covers, squeezed in, nudged sideways
-            const span = RIB * 2.6 * scaleX;
-            const shift = Math.sin(i * 0.9 + time * 0.12) * RIB * 0.9 * scaleX;
+            // each flute sees a wider slice than it covers, squeezed in, nudged sideways and flipped
+            const span = RIB * 2.8 * scaleX;
+            const shift = Math.sin(i * 0.9 + time * 0.35) * RIB * 0.9 * scaleX;
             let sx = centre - span / 2 + shift;
             sx = Math.max(0, Math.min(FW - span, sx));
-            ctx.drawImage(field, sx, 0, span, FH, dx, 0, RIB, H);
+            ctx.save();
+            ctx.translate(dx + RIB, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(field, sx, 0, span, FH, 0, 0, RIB, H);
+            ctx.restore();
         }
         ctx.fillStyle = ribPattern;
         ctx.fillRect(0, 0, W, H);
+
+        // a soft sheen that drifts across the glass, like light catching it
+        const sweep = ((time * 0.06) % 1.6) - 0.3;
+        const sxp = sweep * W;
+        const sheen = ctx.createLinearGradient(sxp - W * 0.25, 0, sxp + W * 0.25, H * 0.35);
+        sheen.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        sheen.addColorStop(0.5, `rgba(255, 255, 255, ${P.shine * 0.22})`);
+        sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.globalCompositeOperation = 'screen';
+        ctx.fillStyle = sheen;
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'source-over';
     }
 
     function draw() {
@@ -160,7 +182,7 @@
         if (now - last < 32) return; // ~30 fps is plenty for slow motion, and easier on batteries
         const dt = Math.min(0.1, (now - last) / 1000 || 0);
         last = now;
-        t += dt;
+        t += dt * 3;
         draw();
     }
     function start() {
