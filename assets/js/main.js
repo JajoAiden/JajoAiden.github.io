@@ -1,4 +1,4 @@
-// Smooth scroll for in-page links, offset for the floating nav
+// Smooth scroll for in-page links, offset for the top bar
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         const targetId = this.getAttribute('href');
@@ -13,44 +13,25 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-const nav = document.querySelector('.nav');
-const navToggle = document.querySelector('.nav-toggle');
-const navLinks = document.querySelectorAll('.nav-link');
-const sections = document.querySelectorAll('section[id]');
-
-// Nav thickens once content scrolls beneath it
-// The whole page is dark now, so the nav stays in its smoked-glass style
-nav.classList.add('on-dark');
-const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 20);
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-// Mobile menu
-const closeMenu = () => {
-    nav.classList.remove('nav-open');
-    navToggle.setAttribute('aria-expanded', 'false');
-};
-navToggle.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('nav-open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-});
-navLinks.forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('click', (e) => {
-    if (nav.classList.contains('nav-open') && !nav.contains(e.target)) closeMenu();
-});
-
-// Highlight the nav link for the section currently in view
-const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            navLinks.forEach(link => {
-                link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
-            });
-        }
-    });
-}, { rootMargin: '-45% 0px -50% 0px' });
-sections.forEach(section => sectionObserver.observe(section));
+// Top bar: transparent over the glass, a quiet backdrop once you scroll
+const topbar = document.querySelector('.topbar');
+const menuBtn = document.querySelector('.topbar-menu');
+if (topbar) {
+    const onScroll = () => topbar.classList.toggle('is-scrolled', window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+}
+// Phone menu
+if (topbar && menuBtn) {
+    const setOpen = open => {
+        topbar.classList.toggle('is-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.textContent = open ? 'Close' : 'Menu';
+    };
+    menuBtn.addEventListener('click', () => setOpen(!topbar.classList.contains('is-open')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', e => { if (topbar.classList.contains('is-open') && !topbar.contains(e.target)) setOpen(false); });
+}
 
 // Reveal-on-scroll: one quiet fade-and-rise per element, first time only
 const revealObserver = new IntersectionObserver((entries) => {

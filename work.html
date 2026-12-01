@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work | Aiden B. Jajo</title>
+    <meta name="description" content="Selected work: Mizavo and three data case studies.">
+    <script>
+      (function () {
+        var t = 'dark';
+        try { t = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/transitions.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTBVY4BP5W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-MTBVY4BP5W');
+    </script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="topbar-name">Aiden B. Jajo</a>
+            <nav class="topbar-links" aria-label="Main"><a href="/about.html">About</a><a href="/work.html" aria-current="page">Work</a><a href="/journey.html">Journey</a><a href="/contact.html">Contact</a></nav>
+            <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">
+                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="topbar-menu" type="button" aria-expanded="false" aria-controls="topbar-panel">Menu</button>
+        </div>
+        <nav class="topbar-panel" id="topbar-panel" aria-label="Main (mobile)"><a href="/about.html">About</a><a href="/work.html" aria-current="page">Work</a><a href="/journey.html">Journey</a><a href="/contact.html">Contact</a></nav>
+    </header>
+
+    <header class="page-head">
+        <canvas class="hero-glass" aria-hidden="true"></canvas>
+        <div class="container page-head-inner">
+            <span class="eyebrow"><b>02</b> Work</span>
+            <h1 class="page-title">Selected work.</h1>
+            <p class="page-lede">A live product I built and run, and three data case studies.</p>
+        </div>
+    </header>
+
+    <main class="page">
+    <section id="projects" class="section">
+        <div class="container">
+
+            <article class="feature reveal">
+                <div class="feature-text">
+                    <div class="feature-meta">
+                        <span class="pill pill--copper">Featured</span>
+                        <span class="pill pill--ghost"><i class="live-dot"></i>In testing</span>
+                    </div>
+                    <h3 class="feature-title">Mizavo</h3>
+                    <p class="feature-sub">A live trivia game for Twitch: you vs. your chat.</p>
+                    <p class="feature-desc">
+                        The streamer answers on screen, viewers answer by typing in chat, and whoever gets
+                        more right wins. Modes include Fact or Fake and Odd One Out, plus a daily challenge
+                        and leaderboards. I led the product, game design, content and testing, and built it
+                        with AI as my engineering partner.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Product design</span>
+                        <span class="tag">AI-assisted build</span>
+                        <span class="tag">Twitch</span>
+                        <span class="tag">Cloudflare Workers</span>
+                    </div>
+                    <a href="https://mizavo.gg" class="feature-link" target="_blank" rel="noopener">Visit mizavo.gg <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                </div>
+                <a href="https://mizavo.gg" class="feature-shot" target="_blank" rel="noopener" aria-label="Open mizavo.gg">
+                    <img src="/assets/images/mizavo/home.jpg" alt="Mizavo homepage: the MIZAVO wordmark glowing copper behind ribbed glass, with the line 'You vs. your chat.'" loading="lazy" />
+                </a>
+            </article>
+
+            <div class="work-grid">
+                <a href="/projects/medicare-part-d.html" class="work-card work-card--clay reveal" style="--d: 0ms">
+                    <div class="viz viz-bars" aria-hidden="true">
+                        <i style="--h:92%"></i><i style="--h:74%"></i><i style="--h:61%"></i><i style="--h:50%"></i><i style="--h:41%"></i><i style="--h:33%"></i><i style="--h:27%"></i><i style="--h:22%"></i>
+                    </div>
+                    <span class="work-figure">$3.84B</span>
+                    <span class="work-caption">Potential annual Medicare savings identified</span>
+                    <h3 class="work-title">Medicare Part D Analysis</h3>
+                    <p class="work-desc">Prescriber data showing billions in potential savings from wider generic adoption, informed by my pharmacy experience.</p>
+                    <div class="project-tags"><span class="tag">Python</span><span class="tag">Tableau</span><span class="tag">Healthcare</span></div>
+                    <span class="work-link">Read the case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </a>
+                <a href="/projects/airline-satisfaction.html" class="work-card work-card--sky reveal" style="--d: 100ms">
+                    <div class="viz viz-ring" aria-hidden="true">
+                        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" class="ring-track"/><circle cx="60" cy="60" r="44" class="ring-fill" style="--p:0.96"/></svg>
+                        <span>96<small>%</small></span>
+                    </div>
+                    <span class="work-figure">96%</span>
+                    <span class="work-caption">Prediction accuracy across 130K passenger records</span>
+                    <h3 class="work-title">Airline Passenger Satisfaction</h3>
+                    <p class="work-desc">Tuned Random Forest and XGBoost classifiers, with an automated PDF reporting pipeline for stakeholders.</p>
+                    <div class="project-tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">scikit-learn</span></div>
+                    <span class="work-link">Read the case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </a>
+                <a href="/projects/fraud-detection.html" class="work-card work-card--tan reveal" style="--d: 200ms">
+                    <div class="viz viz-compare" aria-hidden="true">
+                        <div class="cmp"><span>Baseline</span><b style="--v:76%"></b><em>76%</em></div>
+                        <div class="cmp cmp--hi"><span>SMOTE</span><b style="--v:95%"></b><em>95%</em></div>
+                    </div>
+                    <span class="work-figure">76%&nbsp;→&nbsp;95%</span>
+                    <span class="work-caption">Fraud recall improved after applying SMOTE</span>
+                    <h3 class="work-title">Fraud Detection with SMOTE</h3>
+                    <p class="work-desc">Tackled a 384:1 class imbalance in credit card fraud data without sacrificing precision.</p>
+                    <div class="project-tags"><span class="tag">Python</span><span class="tag">SMOTE</span><span class="tag">Imbalanced data</span></div>
+                    <span class="work-link">Read the case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </a>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 Aiden B. Jajo</span>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="/about.html">About</a><a href="/work.html">Work</a><a href="/journey.html">Journey</a><a href="/contact.html">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/hero-glass.js"></script>
+</body>
+</html>
