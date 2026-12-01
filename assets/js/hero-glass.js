@@ -28,8 +28,8 @@
             teal: [93, 90, 82],       // Dravit grey
             navy: [36, 35, 32],
             glow: [186, 180, 166],    // metallic highlight
-            band: [126, 108, 82],     // bronze
-            core: [184, 164, 130],    // champagne
+            band: [132, 108, 58],     // muted gold
+            core: [196, 166, 104],    // soft gold
             edgeA: 0.6,
             shine: 0.26
         },
@@ -38,8 +38,8 @@
             teal: [176, 171, 160],
             navy: [226, 223, 216],
             glow: [255, 255, 255],
-            band: [158, 140, 110],
-            core: [200, 186, 160],
+            band: [170, 140, 80],
+            core: [214, 192, 140],
             edgeA: 0.16,
             shine: 0.55
         }

@@ -916,8 +916,8 @@ footer a:hover {
     --color-bg: #141412;
     --color-text: #ECE9E2;
     --color-text-light: rgba(236, 233, 226, 0.7);
-    --color-accent: #CBB896;
-    --color-accent-hover: #DCCCAE;
+    --color-accent: #D4BE88;
+    --color-accent-hover: #E0CD9E;
     --color-border: rgba(236, 233, 226, 0.12);
     --color-white: rgba(245, 243, 238, 0.045);
     --color-sky-deep: #969288;
@@ -933,17 +933,17 @@ html { background-color: var(--color-bg); }
 [data-theme="dark"] body { background-color: var(--color-bg); }
 
 [data-theme="dark"] .ambient-blob { filter: blur(110px); }
-[data-theme="dark"] .ambient-blob--amber { background: radial-gradient(circle at 30% 30%, #B29A74, transparent 70%); opacity: 0.16; }
+[data-theme="dark"] .ambient-blob--amber { background: radial-gradient(circle at 30% 30%, #B8995A, transparent 70%); opacity: 0.16; }
 [data-theme="dark"] .ambient-blob--rose  { background: radial-gradient(circle at 50% 50%, #5D5A52, transparent 70%); opacity: 0.45; }
 [data-theme="dark"] .ambient-blob--sand  { background: radial-gradient(circle at 50% 50%, #1C1B18, transparent 70%); opacity: 0.6; }
 
 [data-theme="dark"] .callout,
 [data-theme="dark"] .exec-finding,
 [data-theme="dark"] .exec-tag { background: rgba(252, 248, 240, 0.05); }
-[data-theme="dark"] .callout.warning { border-left-color: #B29A74; }
+[data-theme="dark"] .callout.warning { border-left-color: #B8995A; }
 [data-theme="dark"] .callout.info { border-left-color: #969288; }
 [data-theme="dark"] .big-stat,
-[data-theme="dark"] .exec-stat { color: #CBB896; }
+[data-theme="dark"] .exec-stat { color: #D4BE88; }
 /* Tableau charts are white images: frame them so they sit nicely on dark */
 [data-theme="dark"] .tableau-viz { border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
 [data-theme="dark"] table td, [data-theme="dark"] table th { color: var(--color-text); }
@@ -985,8 +985,8 @@ html { background-color: var(--color-bg); }
     --color-bg: #EEECE7;
     --color-text: #1A1916;
     --color-text-light: #5D5A52;
-    --color-accent: #7D6B4E;
-    --color-accent-hover: #6B5B41;
+    --color-accent: #8A6E2F;
+    --color-accent-hover: #735B26;
     --color-border: rgba(27, 26, 23, 0.1);
     --color-white: #FFFFFF;
     --color-sky-deep: #5D5A52;
