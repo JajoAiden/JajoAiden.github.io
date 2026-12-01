@@ -25,21 +25,21 @@
     const PALETTES = {
         dark: {
             base: '#0A0C0E',
-            teal: [38, 78, 98],
-            navy: [14, 24, 31],
-            glow: [150, 146, 138],
-            band: [226, 102, 28],
-            core: [255, 140, 60],
+            teal: [33, 56, 67],
+            navy: [16, 22, 27],
+            glow: [124, 122, 117],
+            band: [158, 92, 54],
+            core: [190, 128, 88],
             edgeA: 0.62,
             shine: 0.2
         },
         light: {
             base: '#F2F3F2',
-            teal: [160, 192, 206],
-            navy: [222, 228, 231],
+            teal: [176, 196, 204],
+            navy: [224, 229, 231],
             glow: [255, 255, 255],
-            band: [212, 98, 34],
-            core: [236, 138, 72],
+            band: [190, 128, 88],
+            core: [208, 160, 124],
             edgeA: 0.16,
             shine: 0.55
         }
@@ -127,9 +127,9 @@
         const bw = FH * (0.42 + 0.06 * s(time * 0.05));
         g = fctx.createLinearGradient(0, -bw / 2, 0, bw / 2);
         g.addColorStop(0, rgba(P.band, 0));
-        g.addColorStop(0.35, rgba(P.band, 0.75));
-        g.addColorStop(0.5, rgba(P.core, 0.95));
-        g.addColorStop(0.65, rgba(P.band, 0.7));
+        g.addColorStop(0.35, rgba(P.band, 0.6));
+        g.addColorStop(0.5, rgba(P.core, 0.78));
+        g.addColorStop(0.65, rgba(P.band, 0.55));
         g.addColorStop(1, rgba(P.band, 0));
         fctx.fillStyle = g;
         fctx.fillRect(-FW * 1.5, -bw / 2, FW * 3, bw);

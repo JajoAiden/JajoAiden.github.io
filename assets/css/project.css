@@ -916,11 +916,11 @@ footer a:hover {
     --color-bg: #0A0C0E;
     --color-text: #ECEFF0;
     --color-text-light: rgba(236, 239, 240, 0.7);
-    --color-accent: #F2A26A;
-    --color-accent-hover: #F7BC8E;
+    --color-accent: #CFA283;
+    --color-accent-hover: #DDB89D;
     --color-border: rgba(190, 210, 222, 0.12);
     --color-white: rgba(244, 247, 248, 0.045);
-    --color-sky-deep: #7FB0C8;
+    --color-sky-deep: #8BA4B0;
 
     --glass-surface: rgba(244, 247, 248, 0.035);
     --glass-surface-strong: rgba(10, 12, 14, 0.82);
@@ -933,17 +933,17 @@ html { background-color: var(--color-bg); }
 [data-theme="dark"] body { background-color: var(--color-bg); }
 
 [data-theme="dark"] .ambient-blob { filter: blur(110px); }
-[data-theme="dark"] .ambient-blob--amber { background: radial-gradient(circle at 30% 30%, #E2661C, transparent 70%); opacity: 0.16; }
+[data-theme="dark"] .ambient-blob--amber { background: radial-gradient(circle at 30% 30%, #BE8058, transparent 70%); opacity: 0.16; }
 [data-theme="dark"] .ambient-blob--rose  { background: radial-gradient(circle at 50% 50%, #264E62, transparent 70%); opacity: 0.45; }
 [data-theme="dark"] .ambient-blob--sand  { background: radial-gradient(circle at 50% 50%, #11161A, transparent 70%); opacity: 0.6; }
 
 [data-theme="dark"] .callout,
 [data-theme="dark"] .exec-finding,
 [data-theme="dark"] .exec-tag { background: rgba(252, 248, 240, 0.05); }
-[data-theme="dark"] .callout.warning { border-left-color: #E2661C; }
-[data-theme="dark"] .callout.info { border-left-color: #7FB0C8; }
+[data-theme="dark"] .callout.warning { border-left-color: #BE8058; }
+[data-theme="dark"] .callout.info { border-left-color: #8BA4B0; }
 [data-theme="dark"] .big-stat,
-[data-theme="dark"] .exec-stat { color: #F2A26A; }
+[data-theme="dark"] .exec-stat { color: #CFA283; }
 /* Tableau charts are white images: frame them so they sit nicely on dark */
 [data-theme="dark"] .tableau-viz { border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
 [data-theme="dark"] table td, [data-theme="dark"] table th { color: var(--color-text); }
@@ -985,11 +985,11 @@ html { background-color: var(--color-bg); }
     --color-bg: #F2F3F2;
     --color-text: #0E1215;
     --color-text-light: #4A5359;
-    --color-accent: #C4531A;
-    --color-accent-hover: #A8461A;
+    --color-accent: #9C5E3B;
+    --color-accent-hover: #8A5233;
     --color-border: rgba(14, 18, 21, 0.1);
     --color-white: #FFFFFF;
-    --color-sky-deep: #2F6F8C;
+    --color-sky-deep: #4A6876;
     --glass-surface: rgba(255, 255, 255, 0.6);
     --glass-surface-strong: rgba(255, 255, 255, 0.85);
     --glass-border: rgba(14, 18, 21, 0.1);
