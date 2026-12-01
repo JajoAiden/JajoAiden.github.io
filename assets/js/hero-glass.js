@@ -24,22 +24,22 @@
 
     const PALETTES = {
         dark: {
-            base: '#0A0C0E',
-            teal: [33, 56, 67],
-            navy: [16, 22, 27],
-            glow: [124, 122, 117],
-            band: [158, 92, 54],
-            core: [190, 128, 88],
-            edgeA: 0.62,
-            shine: 0.2
+            base: '#141412',
+            teal: [93, 90, 82],       // Dravit grey
+            navy: [36, 35, 32],
+            glow: [186, 180, 166],    // metallic highlight
+            band: [126, 108, 82],     // bronze
+            core: [184, 164, 130],    // champagne
+            edgeA: 0.6,
+            shine: 0.26
         },
         light: {
-            base: '#F2F3F2',
-            teal: [176, 196, 204],
-            navy: [224, 229, 231],
+            base: '#EEECE7',
+            teal: [176, 171, 160],
+            navy: [226, 223, 216],
             glow: [255, 255, 255],
-            band: [190, 128, 88],
-            core: [208, 160, 124],
+            band: [158, 140, 110],
+            core: [200, 186, 160],
             edgeA: 0.16,
             shine: 0.55
         }
