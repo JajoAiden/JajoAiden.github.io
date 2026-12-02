@@ -6,8 +6,8 @@
       The haze slowly drifts and breathes, and a cool silver
       light wanders beside it.
    2. The field is scaled up, which keeps every edge soft.
-   3. Film grain is laid over the top from a few prepared noise
-      tiles, swapped about twelve times a second like real film.
+   3. A fine, still film grain is laid over the top. It stays
+      put rather than flickering, so it reads as texture.
 
    Pauses when off screen or the tab is hidden, and draws one
    still frame for visitors who turn off motion.
@@ -28,7 +28,7 @@
             steel: [116, 120, 131], // #747883
             bottom: [35, 40, 54],   // #232836
             haze: 0.74,
-            grain: 0.06
+            grain: 0.028
         },
         light: {
             top: [178, 178, 180],
@@ -37,7 +37,7 @@
             steel: [190, 192, 199],
             bottom: [233, 229, 221],
             haze: 1,
-            grain: 0.05
+            grain: 0.024
         }
     };
     const pick = () => PALETTES[document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'];
@@ -52,13 +52,13 @@
     const TILE = 200, grains = [];
     function makeGrain() {
         grains.length = 0;
-        for (let k = 0; k < 4; k++) {
+        for (let k = 0; k < 1; k++) {
             const g = document.createElement('canvas');
             g.width = g.height = TILE;
             const gc = g.getContext('2d');
             const img = gc.createImageData(TILE, TILE);
             for (let i = 0; i < img.data.length; i += 4) {
-                const v = Math.random() < 0.5 ? 0 : 255;
+                const v = Math.random() < 0.5 ? 70 : 200;
                 img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
                 img.data[i + 3] = Math.random() * 255 * P.grain * 2.2;
             }
@@ -156,7 +156,7 @@
         const dt = Math.min(0.1, (now - last) / 1000 || 0);
         last = now;
         t += dt * 4.5;
-        if (now - lastGrain > 80) { grainIndex = (grainIndex + 1) % grains.length; lastGrain = now; }
+        
         draw();
     }
     function start() {
