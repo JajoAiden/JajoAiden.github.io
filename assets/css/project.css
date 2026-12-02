@@ -912,18 +912,18 @@ footer a:hover {
    charcoal type and navy accent. No glass, no blobs, no boxes.
    ========================================================= */
 :root {
-    --color-bg: #FFFFFF;
-    --color-text: #14171C;
-    --color-text-light: #5A606B;
-    --color-accent: #1F3A5F;
-    --color-accent-hover: #142A47;
-    --color-border: #E4E4E0;
-    --color-white: #FFFFFF;
-    --color-sky: #8FA3BF;
-    --color-sky-deep: #1F3A5F;
-    --glass-surface: #F6F6F4;
-    --glass-surface-strong: #F6F6F4;
-    --glass-border: #E4E4E0;
+    --color-bg: #141110;
+    --color-text: #EFE8DF;
+    --color-text-light: #A99E92;
+    --color-accent: #C08A5D;
+    --color-accent-hover: #D29D70;
+    --color-border: rgba(239, 232, 223, 0.10);
+    --color-white: #1C1816;
+    --color-sky: #6E5848;
+    --color-sky-deep: #C08A5D;
+    --glass-surface: #1C1816;
+    --glass-surface-strong: #1C1816;
+    --glass-border: rgba(239, 232, 223, 0.10);
     --glass-highlight: transparent;
     --glass-shadow: transparent;
     --glass-blur: none;
@@ -931,6 +931,20 @@ footer a:hover {
     --radius-lg: 10px;
     --radius-md: 8px;
     --radius-sm: 6px;
+}
+[data-theme="light"] {
+    --color-bg: #FAF7F2;
+    --color-text: #1C1714;
+    --color-text-light: #64594F;
+    --color-accent: #7A4A2B;
+    --color-accent-hover: #633A20;
+    --color-border: #E6DED3;
+    --color-white: #FFFFFF;
+    --color-sky: #C3A88F;
+    --color-sky-deep: #7A4A2B;
+    --glass-surface: #F2EDE5;
+    --glass-surface-strong: #F2EDE5;
+    --glass-border: #E6DED3;
 }
 body { font-size: 17px; line-height: 1.7; }
 .ambient, .portfolio-nav, .cs-head .hero-glass { display: none !important; }
@@ -950,9 +964,9 @@ body { font-size: 17px; line-height: 1.7; }
 .exec-summary-inner { border: 0 !important; padding: 0 !important; }
 .exec-header, .exec-subtitle, .exec-cta { text-align: left; margin-left: 0; }
 .exec-tag { background: none !important; border: 0 !important; padding: 0 !important; color: var(--color-text-light) !important; }
-.exec-tag + .exec-tag::before { content: "·"; margin-right: 0.5rem; color: #CFCFCA; }
+.exec-tag + .exec-tag::before { content: "·"; margin-right: 0.5rem; color: var(--color-text-light); opacity: 0.6; }
 .callout { border: 0 !important; border-left: 2px solid var(--color-accent) !important; padding: 0.25rem 0 0.25rem 1.25rem !important; }
-.formula-block { border: 0 !important; border-left: 2px solid var(--color-accent) !important; padding-left: 1.25rem !important; background: #F6F6F4 !important; }
+.formula-block { border: 0 !important; border-left: 2px solid var(--color-accent) !important; padding-left: 1.25rem !important; background: var(--glass-surface) !important; }
 .tableau-viz, .chart-image img, figure img { border-radius: 8px; }
 h1, h2, h3, h4 { letter-spacing: -0.02em; }
 
@@ -977,3 +991,8 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 .exec-summary { padding: 3.5rem 24px; }
 @media (min-width: 720px) { .exec-summary { padding: 4rem 40px; } }
 .cs-hero .hero-stats { padding-left: 0 !important; padding-right: 0 !important; }
+
+body { background-color: var(--color-bg); color: var(--color-text); }
+.cs-eyebrow { color: var(--color-accent); }
+/* chart images are drawn on white: give them a paper mount in dark mode */
+.chart-image img, figure img, .content img[src$=".png"] { background: #FBF8F3; }
