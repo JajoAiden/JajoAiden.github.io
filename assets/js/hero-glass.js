@@ -1,13 +1,14 @@
 /* =========================================================
-   Hero: "Moon haze", a soft gradient with film grain.
+   Hero: "Autumn ridge", a warm gradient drawn as diamond dots.
 
-   1. A small offscreen field holds the gradient: slate at the
-      top, a warm cream haze through the middle, deep navy below.
-      The haze slowly drifts and breathes, and a cool silver
-      light wanders beside it.
-   2. The field is scaled up, which keeps every edge soft.
-   3. Film grain is laid over the top from a few prepared noise
-      tiles, swapped about twelve times a second like real film.
+   1. A small offscreen field holds the gradient: near-black
+      brown at the top, rust and copper through the middle and a
+      warm sand glow rising from below. The glow drifts slowly.
+   2. The canvas is cut into 13px cells. Each cell draws one
+      diamond, coloured by the field and sized by how bright the
+      field is there, so the light reads as a halftone print.
+   3. A slow ripple passes through the dot sizes, so the pattern
+      breathes even where the colour is steady.
 
    Pauses when off screen or the tab is hidden, and draws one
    still frame for visitors who turn off motion.
@@ -17,55 +18,29 @@
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const field = document.createElement('canvas');
-    const fctx = field.getContext('2d');
+    const fctx = field.getContext('2d', { willReadFrequently: true });
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const PALETTES = {
         dark: {
-            top: [58, 64, 78],      // #3A404E
-            stone: [161, 157, 152], // #A19D98
-            cream: [226, 216, 199], // #E2D8C7
-            steel: [116, 120, 131], // #747883
-            bottom: [35, 40, 54],   // #232836
-            haze: 0.74,
-            grain: 0.06
+            ground: '#1C110B',
+            stops: [[36, 22, 15], [93, 46, 28], [164, 86, 49], [211, 141, 92], [234, 192, 140]],
+            glow: 1, minDot: 0.12
         },
         light: {
-            top: [178, 178, 180],
-            stone: [205, 201, 195],
-            cream: [246, 240, 228],
-            steel: [190, 192, 199],
-            bottom: [233, 229, 221],
-            haze: 1,
-            grain: 0.05
+            ground: '#F6EBDD',
+            stops: [[236, 214, 190], [226, 178, 132], [211, 141, 92], [190, 112, 70], [164, 86, 49]],
+            glow: 0.9, minDot: 0.1
         }
     };
     const pick = () => PALETTES[document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'];
     let P = pick();
 
-    let W = 0, H = 0, FW = 0, FH = 0;
+    const CELL = 13;
+    let W = 0, H = 0, COLS = 0, ROWS = 0;
     let t = Math.random() * 100;
-    let last = 0, lastGrain = 0, grainIndex = 0, running = false, raf = null;
-    const rgba = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
-
-    // film grain: a few tiles of random speckle, light and dark
-    const TILE = 200, grains = [];
-    function makeGrain() {
-        grains.length = 0;
-        for (let k = 0; k < 4; k++) {
-            const g = document.createElement('canvas');
-            g.width = g.height = TILE;
-            const gc = g.getContext('2d');
-            const img = gc.createImageData(TILE, TILE);
-            for (let i = 0; i < img.data.length; i += 4) {
-                const v = Math.random() < 0.5 ? 0 : 255;
-                img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
-                img.data[i + 3] = Math.random() * 255 * P.grain * 2.2;
-            }
-            gc.putImageData(img, 0, 0);
-            grains.push(ctx.createPattern(g, 'repeat'));
-        }
-    }
+    let last = 0, running = false, raf = null;
+    const rgb = c => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 
     function setup() {
         const rect = canvas.getBoundingClientRect();
@@ -75,88 +50,95 @@
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        FW = Math.max(48, Math.round(W / 8));
-        FH = Math.max(48, Math.round(H / 8));
-        field.width = FW; field.height = FH;
-        makeGrain();
+        COLS = Math.ceil(W / CELL) + 1;
+        ROWS = Math.ceil(H / CELL) + 1;
+        field.width = COLS; field.height = ROWS;   // one field pixel per dot
     }
 
+    // the light: a dark top, a copper body and a sand glow rising from below
     function paintField(time) {
-        const s = Math.sin, c = Math.cos;
-        // the base: slate at the top, stone, then deep navy
-        const mid = 0.5 + 0.06 * s(time * 0.045);
-        let g = fctx.createLinearGradient(0, 0, 0, FH);
-        g.addColorStop(0, rgba(P.top, 1));
-        g.addColorStop(Math.max(0.05, mid - 0.28), rgba(P.stone, 1));
-        g.addColorStop(Math.min(0.95, mid + 0.26), rgba(P.steel, 1));
-        g.addColorStop(1, rgba(P.bottom, 1));
-        fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
+        const s = Math.sin, c = Math.cos, S = P.stops;
+        const lift = 0.04 * s(time * 0.05);
+        let g = fctx.createLinearGradient(0, 0, 0, ROWS);
+        g.addColorStop(0, rgb(S[0]));
+        g.addColorStop(0.28 + lift, rgb(S[1]));
+        g.addColorStop(0.55 + lift, rgb(S[2]));
+        g.addColorStop(0.78 + lift, rgb(S[3]));
+        g.addColorStop(1, rgb(S[4]));
+        fctx.fillStyle = g; fctx.fillRect(0, 0, COLS, ROWS);
 
-        // the warm cream haze, a wide soft glow that drifts and breathes
+        // a warm glow that wanders along the lower half
         const narrow = W < 700;
-        const hx = FW * ((narrow ? 0.55 : 0.66) + 0.16 * s(time * 0.03)), hy = FH * ((narrow ? mid + 0.12 : mid - 0.02) + 0.05 * c(time * 0.04));
-        const hr = Math.max(FW, FH) * (0.55 + 0.08 * s(time * 0.06));
-        fctx.save();
-        fctx.translate(hx, hy); fctx.scale(1.6, 0.55);
-        g = fctx.createRadialGradient(0, 0, 0, 0, 0, hr);
-        g.addColorStop(0, rgba(P.cream, P.haze));
-        g.addColorStop(0.45, rgba(P.cream, P.haze * 0.45));
-        g.addColorStop(1, rgba(P.cream, 0));
-        fctx.fillStyle = g; fctx.fillRect(-hr * 2, -hr * 2, hr * 4, hr * 4);
-        fctx.restore();
+        const gx = COLS * ((narrow ? 0.6 : 0.7) + 0.18 * s(time * 0.03));
+        const gy = ROWS * ((narrow ? 0.84 : 0.72) + 0.08 * c(time * 0.04));
+        const gr = Math.max(COLS, ROWS) * (0.45 + 0.06 * s(time * 0.07));
+        g = fctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+        g.addColorStop(0, `rgba(${S[4][0]}, ${S[4][1]}, ${S[4][2]}, ${0.85 * P.glow})`);
+        g.addColorStop(0.5, `rgba(${S[3][0]}, ${S[3][1]}, ${S[3][2]}, ${0.35 * P.glow})`);
+        g.addColorStop(1, `rgba(${S[3][0]}, ${S[3][1]}, ${S[3][2]}, 0)`);
+        fctx.fillStyle = g; fctx.fillRect(0, 0, COLS, ROWS);
 
-        // a cool silver light wandering on the other side
-        const sx = FW * (0.22 + 0.12 * c(time * 0.025)), sy = FH * (0.7 + 0.08 * s(time * 0.035));
-        const sr = Math.max(FW, FH) * 0.4;
-        g = fctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
-        g.addColorStop(0, rgba(P.stone, 0.55));
-        g.addColorStop(1, rgba(P.stone, 0));
-        fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
-
-        // darker slate settling in at the top edge
-        g = fctx.createLinearGradient(0, 0, 0, FH * 0.3);
-        g.addColorStop(0, rgba(P.top, 0.85));
-        g.addColorStop(1, rgba(P.top, 0));
-        fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH * 0.3);
+        // keep the top left dark so the name stays easy to read
+        const dx = COLS * (narrow ? 0.35 : 0.15), dy = ROWS * (narrow ? 0.45 : 0.35);
+        g = fctx.createRadialGradient(dx, dy, 0, dx, dy, COLS * (narrow ? 0.75 : 0.55));
+        g.addColorStop(0, `rgba(${S[0][0]}, ${S[0][1]}, ${S[0][2]}, ${narrow ? 0.5 : 0.55})`);
+        g.addColorStop(1, `rgba(${S[0][0]}, ${S[0][1]}, ${S[0][2]}, 0)`);
+        fctx.fillStyle = g; fctx.fillRect(0, 0, COLS, ROWS);
     }
 
-    let fade = null, fadeFor = '';
-    function makeFade() {
-        const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#232836';
-        const hex = bg.replace('#', '');
-        const rgb = [0, 2, 4].map(i => parseInt(hex.length === 3 ? hex[i / 2] + hex[i / 2] : hex.slice(i, i + 2), 16));
-        fade = ctx.createLinearGradient(0, H * 0.55, 0, H);
-        for (let k = 0; k <= 16; k++) {
-            const x = k / 16, a = x * x * (3 - 2 * x);
-            fade.addColorStop(x, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a.toFixed(3)})`);
-        }
-        fadeFor = W + 'x' + H + bg;
+    // the bottom fades into the page: dots shrink and take on the page colour
+    function bgColour() {
+        const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || P.ground;
+        const h = bg.replace('#', '');
+        return [0, 2, 4].map(i => parseInt(h.length === 3 ? h[i / 2] + h[i / 2] : h.slice(i, i + 2), 16));
     }
+    let BG = null;
 
     function draw() {
         paintField(t);
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(field, 0, 0, W, H);
-        // grain on the haze, then the fade softens it away into the page
-        ctx.save();
-        ctx.fillStyle = grains[grainIndex];
-        ctx.translate((grainIndex * 37) % TILE, (grainIndex * 71) % TILE);
-        ctx.fillRect(-TILE, -TILE, W + TILE * 2, H + TILE * 2);
-        ctx.restore();
-        const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-        if (!fade || fadeFor !== W + 'x' + H + bg) makeFade();
-        ctx.fillStyle = fade;
-        ctx.fillRect(0, H * 0.55, W, H * 0.45 + 1);
+        const px = fctx.getImageData(0, 0, COLS, ROWS).data;
+        if (!BG) BG = bgColour();
+        ctx.fillStyle = `rgb(${BG[0]}, ${BG[1]}, ${BG[2]})`;
+        ctx.fillRect(0, 0, W, H);
+        const lightMode = document.documentElement.getAttribute('data-theme') === 'light';
+        const half = CELL / 2;
+        // on wide screens the text sits on the left, so dots there stay small and quiet
+        const wide = W >= 700;
+        const shield = new Float32Array(COLS);
+        for (let col = 0; col < COLS; col++) {
+            let k = ((col * CELL) / W - 0.3) / 0.45; k = k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k);
+            shield[col] = wide ? 0.4 + 0.6 * k : 1;
+        }
+        for (let r = 0; r < ROWS; r++) {
+            const y = r * CELL + half;
+            const yf = y / H;
+            // fade: smoothstep over the bottom 40%
+            let f = (yf - 0.6) / 0.4; f = f <= 0 ? 0 : f >= 1 ? 1 : f * f * (3 - 2 * f);
+            for (let col = 0; col < COLS; col++) {
+                const i = (r * COLS + col) * 4;
+                let R = px[i], G = px[i + 1], B = px[i + 2];
+                const lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
+                const tone = lightMode ? 1 - lum : lum;   // light mode: darker ink makes bigger dots
+                const ripple = 0.08 * Math.sin(col * 0.22 + r * 0.31 - t * 0.9);
+                let size = P.minDot + (0.98 - P.minDot) * Math.min(1, Math.max(0, tone * 1.05 + ripple));
+                size *= (1 - f) * shield[col];
+                if (size < 0.06) continue;
+                R = R + (BG[0] - R) * f; G = G + (BG[1] - G) * f; B = B + (BG[2] - B) * f;
+                const x = col * CELL + half, d = half * size;
+                ctx.fillStyle = `rgb(${R | 0}, ${G | 0}, ${B | 0})`;
+                ctx.beginPath();
+                ctx.moveTo(x, y - d); ctx.lineTo(x + d, y); ctx.lineTo(x, y + d); ctx.lineTo(x - d, y);
+                ctx.closePath(); ctx.fill();
+            }
+        }
     }
 
     function frame(now) {
         if (running) raf = requestAnimationFrame(frame);
-        if (now - last < 32) return;
+        if (now - last < 40) return;   // ~25 fps
         const dt = Math.min(0.1, (now - last) / 1000 || 0);
         last = now;
         t += dt * 4.5;
-        if (now - lastGrain > 80) { grainIndex = (grainIndex + 1) % grains.length; lastGrain = now; }
         draw();
     }
     function start() {
@@ -174,7 +156,7 @@
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => { setup(); draw(); }, 150);
     });
-    document.addEventListener('themechange', () => { P = pick(); makeGrain(); fade = null; draw(); });
+    document.addEventListener('themechange', () => { P = pick(); BG = null; draw(); });
 
     if (!reduceMotion) {
         new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(canvas);

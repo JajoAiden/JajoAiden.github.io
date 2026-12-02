@@ -913,18 +913,18 @@ footer a:hover {
    the same tokens at the homepage's espresso palette.
    ========================================================= */
 [data-theme="dark"] {
-    --color-bg: #232836;
-    --color-text: #ECE6DA;
-    --color-text-light: rgba(236, 230, 218, 0.7);
-    --color-accent: #E2D8C7;
-    --color-accent-hover: #EDE5D6;
-    --color-border: rgba(236, 230, 218, 0.12);
-    --color-white: rgba(240, 236, 228, 0.045);
-    --color-sky-deep: #8A8E99;
+    --color-bg: #1C110B;
+    --color-text: #F4E6D4;
+    --color-text-light: rgba(244, 230, 212, 0.7);
+    --color-accent: #EAC08C;
+    --color-accent-hover: #F2D2A8;
+    --color-border: rgba(244, 230, 212, 0.12);
+    --color-white: rgba(250, 242, 232, 0.045);
+    --color-sky-deep: #9A7A66;
 
-    --glass-surface: rgba(240, 236, 228, 0.035);
-    --glass-surface-strong: rgba(35, 40, 54, 0.82);
-    --glass-border: rgba(236, 230, 218, 0.12);
+    --glass-surface: rgba(250, 242, 232, 0.035);
+    --glass-surface-strong: rgba(28, 17, 11, 0.82);
+    --glass-border: rgba(244, 230, 212, 0.12);
     --glass-highlight: rgba(255, 255, 255, 0.05);
     --glass-shadow: rgba(0, 0, 0, 0.4);
     color-scheme: dark;
@@ -933,17 +933,17 @@ html { background-color: var(--color-bg); }
 [data-theme="dark"] body { background-color: var(--color-bg); }
 
 [data-theme="dark"] .ambient-blob { filter: blur(110px); }
-[data-theme="dark"] .ambient-blob--amber { background: radial-gradient(circle at 30% 30%, #BFB09A, transparent 70%); opacity: 0.16; }
-[data-theme="dark"] .ambient-blob--rose  { background: radial-gradient(circle at 50% 50%, #565B66, transparent 70%); opacity: 0.45; }
-[data-theme="dark"] .ambient-blob--sand  { background: radial-gradient(circle at 50% 50%, #2B303D, transparent 70%); opacity: 0.6; }
+[data-theme="dark"] .ambient-blob--amber { background: radial-gradient(circle at 30% 30%, #D38D5C, transparent 70%); opacity: 0.16; }
+[data-theme="dark"] .ambient-blob--rose  { background: radial-gradient(circle at 50% 50%, #6B4A38, transparent 70%); opacity: 0.45; }
+[data-theme="dark"] .ambient-blob--sand  { background: radial-gradient(circle at 50% 50%, #28180F, transparent 70%); opacity: 0.6; }
 
 [data-theme="dark"] .callout,
 [data-theme="dark"] .exec-finding,
 [data-theme="dark"] .exec-tag { background: rgba(252, 248, 240, 0.05); }
-[data-theme="dark"] .callout.warning { border-left-color: #BFB09A; }
-[data-theme="dark"] .callout.info { border-left-color: #8A8E99; }
+[data-theme="dark"] .callout.warning { border-left-color: #D38D5C; }
+[data-theme="dark"] .callout.info { border-left-color: #9A7A66; }
 [data-theme="dark"] .big-stat,
-[data-theme="dark"] .exec-stat { color: #E2D8C7; }
+[data-theme="dark"] .exec-stat { color: #EAC08C; }
 /* Tableau charts are white images: frame them so they sit nicely on dark */
 [data-theme="dark"] .tableau-viz { border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
 [data-theme="dark"] table td, [data-theme="dark"] table th { color: var(--color-text); }
@@ -982,17 +982,17 @@ html { background-color: var(--color-bg); }
 
 /* Light mode, matched to the homepage: cool off-white, copper accent */
 [data-theme="light"] {
-    --color-bg: #E9E5DD;
-    --color-text: #232836;
-    --color-text-light: #565B66;
-    --color-accent: #6E6250;
-    --color-accent-hover: #5A5042;
-    --color-border: rgba(43, 48, 61, 0.1);
+    --color-bg: #F6EBDD;
+    --color-text: #1C110B;
+    --color-text-light: #6B4A38;
+    --color-accent: #A45631;
+    --color-accent-hover: #8A4426;
+    --color-border: rgba(40, 24, 15, 0.1);
     --color-white: #FFFFFF;
-    --color-sky-deep: #565B66;
+    --color-sky-deep: #6B4A38;
     --glass-surface: rgba(255, 255, 255, 0.6);
     --glass-surface-strong: rgba(255, 255, 255, 0.85);
-    --glass-border: rgba(43, 48, 61, 0.1);
+    --glass-border: rgba(40, 24, 15, 0.1);
 }
 [data-theme="light"] .ambient-blob { opacity: 0.18; }
 h1, h2, h3 { font-weight: 500; letter-spacing: -0.03em; }
@@ -1186,3 +1186,4 @@ body::after {
 }
 [data-theme="light"] body::after { opacity: 0.32; mix-blend-mode: multiply; }
 @media print { body::after { display: none; } }
+body::after { display: none; }
