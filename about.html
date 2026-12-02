@@ -4,20 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | Aiden B. Jajo</title>
-    <meta name="description" content="Aiden B. Jajo: data analyst in San Diego, M.S. Big Data Analytics at SDSU.">
-    <script>
-      (function () {
-        var t = 'dark';
-        try { t = localStorage.getItem('theme') || 'dark'; } catch (e) {}
-        document.documentElement.setAttribute('data-theme', t);
-      })();
-    </script>
-    <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="stylesheet" href="/assets/css/transitions.css">
+    <meta name="description" content="About Aiden B. Jajo, data analyst in San Diego.">
+    <meta name="theme-color" content="#FFFFFF">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/site.css">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTBVY4BP5W"></script>
     <script>
@@ -29,108 +21,69 @@
 </head>
 <body>
     <header class="topbar">
-        <div class="topbar-inner">
+        <div class="wrap topbar-inner">
             <a href="/" class="topbar-name">Aiden B. Jajo</a>
             <nav class="topbar-links" aria-label="Main"><a href="/about.html" aria-current="page">About</a><a href="/#work">Work</a><a href="/journey.html">Journey</a><a href="/#contact">Contact</a></nav>
-            <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">
-                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-            </button>
             <button class="topbar-menu" type="button" aria-expanded="false" aria-controls="topbar-panel">Menu</button>
         </div>
-        <nav class="topbar-panel" id="topbar-panel" aria-label="Main (mobile)"><a href="/about.html" aria-current="page">About</a><a href="/#work">Work</a><a href="/journey.html">Journey</a><a href="/#contact">Contact</a></nav>
+        <nav class="topbar-panel" id="topbar-panel" aria-label="Main (mobile)"><a href="/about.html">About</a><a href="/#work">Work</a><a href="/journey.html">Journey</a><a href="/#contact">Contact</a></nav>
     </header>
 
-    <header class="page-head">
-        <canvas class="hero-glass" aria-hidden="true"></canvas>
-        <div class="container page-head-inner">
-            <span class="eyebrow">About</span>
-            <h1 class="page-title">I look for the story hiding in the numbers.</h1>
-            <p class="page-lede">Computer Science graduate, now in SDSU's Big Data Analytics master's. Shaped by San Diego and a few years behind a pharmacy counter.</p>
-        </div>
-    </header>
+    <main>
+        <header class="page-head">
+            <div class="wrap">
+                <span class="eyebrow reveal">About</span>
+                <h1 class="display reveal" style="--d:80ms">I look for the story hiding in the numbers.</h1>
+                <p class="lede reveal" style="--d:160ms">Computer Science graduate, now in SDSU's Big Data Analytics master's. Shaped by San Diego and a few years behind a pharmacy counter.</p>
+            </div>
+        </header>
 
-    <main class="page">
-    <section id="about" class="section">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-text reveal">
-                    <p>
-                        I'm a Computer Science graduate from San Diego State University (Magna Cum Laude),
-                        now pursuing my M.S. in Big Data Analytics at SDSU. I work in Python for data
-                        manipulation, SQL for querying, and Tableau for visualization.
-                    </p>
-                    <p>
-                        My approach is methodical: the best insights come from asking the right questions
-                        and letting the data tell its story.
-                    </p>
-                    <p>
-                        Growing up in San Diego, I've been shaped by this city's diversity and its
-                        challenges in healthcare access. Working at an independent pharmacy showed me how
-                        data can improve people's lives, from spotting cost-saving patterns in
-                        prescriptions to streamlining the processes behind patient care. That's what pulled
-                        me toward data: seeing how the right numbers, presented the right way, change what
-                        people decide to do next.
-                    </p>
+        <section class="section">
+            <div class="wrap about-grid">
+                <div class="prose reveal">
+                    <p>I'm a Computer Science graduate from San Diego State University (Magna Cum Laude), now pursuing my M.S. in Big Data Analytics at SDSU. I work in Python for data manipulation, SQL for querying, and Tableau for visualization.</p>
+                    <p>My approach is methodical: the best insights come from asking the right questions and letting the data tell its story.</p>
+                    <p>Growing up in San Diego, I've been shaped by this city's diversity and its challenges in healthcare access. Working at an independent pharmacy showed me how data can improve people's lives, from spotting cost-saving patterns in prescriptions to streamlining the processes behind patient care. That's what pulled me toward data: seeing how the right numbers, presented the right way, change what people decide to do next.</p>
                 </div>
-                <figure class="about-portrait reveal" style="--d: 120ms">
-                    <img src="/assets/images/portrait.png" alt="Painted portrait of Aiden B. Jajo" loading="lazy" />
+                <figure class="portrait reveal" style="--d:120ms">
+                    <img src="/assets/images/portrait.png" alt="Painted portrait of Aiden B. Jajo" loading="lazy">
                 </figure>
             </div>
-            <dl class="kpis reveal">
-                <div class="kpi"><dd>3.75</dd><dt>GPA, Magna Cum Laude</dt></div>
-                <div class="kpi"><dd>B.S.</dd><dt>Computer Science, 2026</dt></div>
-                <div class="kpi"><dd>M.S.</dd><dt>Big Data Analytics, in progress</dt></div>
-                <div class="kpi"><dd>4</dd><dt>Portfolio projects</dt></div>
-            </dl>
-        </div>
-    </section>
-    <section id="goals" class="section">
-        <div class="container">
-            <header class="section-head reveal">
-                <span class="eyebrow">Next</span>
-                <h2 class="section-title">What I'm working toward.</h2>
-            </header>
-            <div class="next-grid">
-                <article class="glass-card next-card reveal">
-                    <div class="next-top">
-                        <span class="next-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                        <span class="pill pill--sky">Now</span>
-                    </div>
-                    <h3>Graduate education</h3>
-                    <p>Pursuing my M.S. in Big Data Analytics at SDSU, going deeper on advanced analytics, machine learning, and data engineering.</p>
-                </article>
-                <article class="glass-card next-card reveal" style="--d: 100ms">
-                    <div class="next-top">
-                        <span class="next-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                        <span class="pill pill--sky">Next</span>
-                    </div>
-                    <h3>A data analyst role</h3>
-                    <p>Looking for a full-time analyst role where I can turn messy data into decisions people actually act on.</p>
-                </article>
-                <article class="glass-card next-card reveal" style="--d: 200ms">
-                    <div class="next-top">
-                        <span class="next-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19V9M11 19V5M18 19v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                        <span class="pill pill--sky">Always</span>
-                    </div>
-                    <h3>Learning</h3>
-                    <p>Adding to my toolkit: new visualization platforms, cloud analytics, whatever gets me to better answers faster.</p>
-                </article>
+            <div class="wrap">
+                <dl class="facts reveal">
+                    <div><dd>3.75</dd><dt>GPA, Magna Cum Laude</dt></div>
+                    <div><dd>B.S.</dd><dt>Computer Science, SDSU 2026</dt></div>
+                    <div><dd>M.S.</dd><dt>Big Data Analytics, in progress</dt></div>
+                    <div><dd>4</dd><dt>Portfolio projects</dt></div>
+                </dl>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <span class="eyebrow">Next</span>
+                    <h2 class="section-title">What I'm working toward</h2>
+                </header>
+                <div class="cols">
+                    <div class="col reveal"><span class="when">Now</span><h3>Graduate education</h3><p>Pursuing my M.S. in Big Data Analytics at SDSU, going deeper on advanced analytics, machine learning and data engineering.</p></div>
+                    <div class="col reveal" style="--d:80ms"><span class="when">Next</span><h3>A data analyst role</h3><p>Looking for a full-time analyst role where I can turn messy data into decisions people actually act on.</p></div>
+                    <div class="col reveal" style="--d:160ms"><span class="when">Always</span><h3>Learning</h3><p>Adding to my toolkit: new visualization platforms, cloud analytics, whatever gets me to better answers faster.</p></div>
+                </div>
+                <div class="after reveal">
+                    <a class="arrow-link" href="/journey.html">See my journey <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="/#contact" class="btn btn-primary">Get in touch <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="footer">
-        <div class="container footer-inner">
-            <span>&copy; 2026 Aiden B. Jajo</span>
-            <nav class="footer-links" aria-label="Footer">
-                <a href="/about.html">About</a><a href="/#work">Work</a><a href="/journey.html">Journey</a><a href="/#contact">Contact</a>
-            </nav>
+        <div class="wrap">
+            <span>&copy; 2026 Aiden B. Jajo · San Diego, CA</span>
+            <nav aria-label="Footer"><a href="mailto:jajoaiden@icloud.com">Email</a><a href="https://www.linkedin.com/in/aidenjajo" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/aidenjajo" target="_blank" rel="noopener">GitHub</a></nav>
         </div>
     </footer>
-
-    <script src="/assets/js/main.js"></script>
-    <script src="/assets/js/hero-glass.js"></script>
+    <script src="/assets/js/site.js"></script>
 </body>
 </html>
