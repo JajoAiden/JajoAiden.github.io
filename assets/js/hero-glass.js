@@ -1,18 +1,16 @@
 /* =========================================================
-   Hero: ribbed (fluted) glass over slowly moving color.
+   Hero: "Moon haze", a soft gradient with film grain.
 
-   1. A small offscreen "light field" is painted each frame:
-      a deep teal glow, a soft gray glow at the top left and a
-      diagonal copper band. Each drifts on its own slow cycle.
-   2. The visible canvas is cut into vertical ribs. Every rib
-      shows a wider slice of the field squeezed into its width
-      and nudged sideways, which is what makes fluted glass
-      smear and repeat the light behind it.
-   3. A shading pattern gives each rib a dark edge and a soft
-      highlight, like the curve of real glass.
+   1. A small offscreen field holds the gradient: slate at the
+      top, a warm cream haze through the middle, deep navy below.
+      The haze slowly drifts and breathes, and a cool silver
+      light wanders beside it.
+   2. The field is scaled up, which keeps every edge soft.
+   3. Film grain is laid over the top from a few prepared noise
+      tiles, swapped about twelve times a second like real film.
 
-   Pauses when the hero is off screen or the tab is hidden, and
-   draws one still frame for visitors who turn off motion.
+   Pauses when off screen or the tab is hidden, and draws one
+   still frame for visitors who turn off motion.
    ========================================================= */
 (function () {
     const canvas = document.querySelector('.hero-glass');
@@ -24,163 +22,112 @@
 
     const PALETTES = {
         dark: {
-            base: '#141412',
-            teal: [93, 90, 82],       // Dravit grey
-            navy: [36, 35, 32],
-            glow: [186, 180, 166],    // metallic highlight
-            band: [132, 108, 58],     // muted gold
-            core: [196, 166, 104],    // soft gold
-            edgeA: 0.6,
-            shine: 0.26
+            top: [58, 64, 78],      // #3A404E
+            stone: [161, 157, 152], // #A19D98
+            cream: [226, 216, 199], // #E2D8C7
+            steel: [116, 120, 131], // #747883
+            bottom: [35, 40, 54],   // #232836
+            haze: 0.74,
+            grain: 0.06
         },
         light: {
-            base: '#EEECE7',
-            teal: [176, 171, 160],
-            navy: [226, 223, 216],
-            glow: [255, 255, 255],
-            band: [170, 140, 80],
-            core: [214, 192, 140],
-            edgeA: 0.16,
-            shine: 0.55
+            top: [178, 178, 180],
+            stone: [205, 201, 195],
+            cream: [246, 240, 228],
+            steel: [190, 192, 199],
+            bottom: [233, 229, 221],
+            haze: 1,
+            grain: 0.05
         }
     };
     const pick = () => PALETTES[document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'];
     let P = pick();
 
-    let W = 0, H = 0, FW = 0, FH = 0, RIB = 24;
-    let ribPattern = null;
-    let t = Math.random() * 100;   // start each visit at a different moment
-    let last = 0, running = false, raf = null;
-
+    let W = 0, H = 0, FW = 0, FH = 0;
+    let t = Math.random() * 100;
+    let last = 0, lastGrain = 0, grainIndex = 0, running = false, raf = null;
     const rgba = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
 
-    function makeRibPattern() {
-        // one flute in cross-section: dark curved edges, a crisp shine line,
-        // a soft body highlight and a faint bounce light on the far side
-        const r = document.createElement('canvas');
-        r.width = RIB; r.height = 4;
-        const g = r.getContext('2d');
-        const grad = g.createLinearGradient(0, 0, RIB, 0);
-        const S = P.shine;
-        grad.addColorStop(0.00, `rgba(0, 0, 0, ${P.edgeA})`);
-        grad.addColorStop(0.07, `rgba(255, 255, 255, ${S * 0.9})`);   // crisp rim highlight
-        grad.addColorStop(0.12, `rgba(0, 0, 0, ${P.edgeA * 0.35})`);
-        grad.addColorStop(0.30, 'rgba(255, 255, 255, 0)');
-        grad.addColorStop(0.40, `rgba(255, 255, 255, ${S * 0.55})`);  // soft body shine
-        grad.addColorStop(0.50, 'rgba(255, 255, 255, 0)');
-        grad.addColorStop(0.78, 'rgba(0, 0, 0, 0)');
-        grad.addColorStop(0.90, `rgba(0, 0, 0, ${P.edgeA * 0.55})`);
-        grad.addColorStop(1.00, `rgba(0, 0, 0, ${P.edgeA})`);
-        g.fillStyle = grad;
-        g.fillRect(0, 0, RIB, 4);
-        ribPattern = ctx.createPattern(r, 'repeat');
+    // film grain: a few tiles of random speckle, light and dark
+    const TILE = 200, grains = [];
+    function makeGrain() {
+        grains.length = 0;
+        for (let k = 0; k < 4; k++) {
+            const g = document.createElement('canvas');
+            g.width = g.height = TILE;
+            const gc = g.getContext('2d');
+            const img = gc.createImageData(TILE, TILE);
+            for (let i = 0; i < img.data.length; i += 4) {
+                const v = Math.random() < 0.5 ? 0 : 255;
+                img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+                img.data[i + 3] = Math.random() * 255 * P.grain * 2.2;
+            }
+            gc.putImageData(img, 0, 0);
+            grains.push(ctx.createPattern(g, 'repeat'));
+        }
     }
 
     function setup() {
         const rect = canvas.getBoundingClientRect();
         W = Math.max(1, Math.round(rect.width));
         H = Math.max(1, Math.round(rect.height));
-        canvas.width = W;          // the glass is soft by nature, so 1x is plenty and keeps it smooth
-        canvas.height = H;
-        RIB = W < 700 ? 16 : 24;
-        FW = Math.max(64, Math.round(W / 6));
-        FH = Math.max(64, Math.round(H / 6));
-        field.width = FW;
-        field.height = FH;
-        makeRibPattern();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        FW = Math.max(48, Math.round(W / 8));
+        FH = Math.max(48, Math.round(H / 8));
+        field.width = FW; field.height = FH;
+        makeGrain();
     }
 
-    // the light behind the glass
     function paintField(time) {
         const s = Math.sin, c = Math.cos;
-        fctx.globalCompositeOperation = 'source-over';
-        fctx.fillStyle = P.base;
-        fctx.fillRect(0, 0, FW, FH);
-
-        // deep teal wash on the left, drifting
-        let x = FW * (0.28 + 0.06 * s(time * 0.05)), y = FH * (0.45 + 0.08 * c(time * 0.04));
-        let g = fctx.createRadialGradient(x, y, 0, x, y, FW * 0.62);
-        g.addColorStop(0, rgba(P.teal, 0.95));
-        g.addColorStop(0.55, rgba(P.teal, 0.45));
-        g.addColorStop(1, rgba(P.teal, 0));
+        // the base: slate at the top, stone, then deep navy
+        const mid = 0.5 + 0.06 * s(time * 0.045);
+        let g = fctx.createLinearGradient(0, 0, 0, FH);
+        g.addColorStop(0, rgba(P.top, 1));
+        g.addColorStop(Math.max(0.05, mid - 0.28), rgba(P.stone, 1));
+        g.addColorStop(Math.min(0.95, mid + 0.26), rgba(P.steel, 1));
+        g.addColorStop(1, rgba(P.bottom, 1));
         fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
 
-        // navy toward the top right
-        x = FW * (0.8 + 0.05 * c(time * 0.03)); y = FH * 0.15;
-        g = fctx.createRadialGradient(x, y, 0, x, y, FW * 0.45);
-        g.addColorStop(0, rgba(P.navy, 0.8));
-        g.addColorStop(1, rgba(P.navy, 0));
-        fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
-
-        // soft gray glow at the top left, breathing
-        x = FW * (0.08 + 0.03 * s(time * 0.07)); y = FH * (0.12 + 0.04 * c(time * 0.06));
-        g = fctx.createRadialGradient(x, y, 0, x, y, FW * (0.2 + 0.03 * s(time * 0.09)));
-        g.addColorStop(0, rgba(P.glow, 0.85));
-        g.addColorStop(1, rgba(P.glow, 0));
-        fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
-
-        // diagonal copper band, sliding slowly across its own width
+        // the warm cream haze, a wide soft glow that drifts and breathes
+        const narrow = W < 700;
+        const hx = FW * ((narrow ? 0.55 : 0.66) + 0.16 * s(time * 0.03)), hy = FH * ((narrow ? mid + 0.12 : mid - 0.02) + 0.05 * c(time * 0.04));
+        const hr = Math.max(FW, FH) * (0.55 + 0.08 * s(time * 0.06));
         fctx.save();
-        const tall = H > W; // phones: lift the band so it crosses the screen
-        fctx.translate(FW * ((tall ? 0.62 : 0.74) + 0.09 * s(time * 0.035)), FH * ((tall ? 0.6 : 0.78) + 0.07 * c(time * 0.03)));
-        fctx.rotate((tall ? -1.0 : -0.62) + 0.1 * s(time * 0.025));
-        const bw = FH * (0.42 + 0.06 * s(time * 0.05));
-        g = fctx.createLinearGradient(0, -bw / 2, 0, bw / 2);
-        g.addColorStop(0, rgba(P.band, 0));
-        g.addColorStop(0.35, rgba(P.band, 0.6));
-        g.addColorStop(0.5, rgba(P.core, 0.78));
-        g.addColorStop(0.65, rgba(P.band, 0.55));
-        g.addColorStop(1, rgba(P.band, 0));
-        fctx.fillStyle = g;
-        fctx.fillRect(-FW * 1.5, -bw / 2, FW * 3, bw);
+        fctx.translate(hx, hy); fctx.scale(1.6, 0.55);
+        g = fctx.createRadialGradient(0, 0, 0, 0, 0, hr);
+        g.addColorStop(0, rgba(P.cream, P.haze));
+        g.addColorStop(0.45, rgba(P.cream, P.haze * 0.45));
+        g.addColorStop(1, rgba(P.cream, 0));
+        fctx.fillStyle = g; fctx.fillRect(-hr * 2, -hr * 2, hr * 4, hr * 4);
         fctx.restore();
-    }
 
-    // look at the field through the ribs
-    function paintGlass(time) {
-        const ribs = Math.ceil(W / RIB) + 1;
-        const scaleX = FW / W;
-        for (let i = 0; i < ribs; i++) {
-            const dx = i * RIB;
-            const centre = (dx + RIB / 2) * scaleX;
-            // each flute sees a wider slice than it covers, squeezed in, nudged sideways and flipped
-            const span = RIB * 2.8 * scaleX;
-            const shift = Math.sin(i * 0.9 + time * 0.35) * RIB * 0.9 * scaleX;
-            let sx = centre - span / 2 + shift;
-            sx = Math.max(0, Math.min(FW - span, sx));
-            ctx.save();
-            ctx.translate(dx + RIB, 0);
-            ctx.scale(-1, 1);
-            ctx.drawImage(field, sx, 0, span, FH, 0, 0, RIB, H);
-            ctx.restore();
-        }
-        ctx.fillStyle = ribPattern;
-        ctx.fillRect(0, 0, W, H);
+        // a cool silver light wandering on the other side
+        const sx = FW * (0.22 + 0.12 * c(time * 0.025)), sy = FH * (0.7 + 0.08 * s(time * 0.035));
+        const sr = Math.max(FW, FH) * 0.4;
+        g = fctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+        g.addColorStop(0, rgba(P.stone, 0.55));
+        g.addColorStop(1, rgba(P.stone, 0));
+        fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH);
 
-        // a soft sheen that drifts across the glass, like light catching it
-        const sweep = ((time * 0.06) % 1.6) - 0.3;
-        const sxp = sweep * W;
-        const sheen = ctx.createLinearGradient(sxp - W * 0.25, 0, sxp + W * 0.25, H * 0.35);
-        sheen.addColorStop(0, 'rgba(255, 255, 255, 0)');
-        sheen.addColorStop(0.5, `rgba(255, 255, 255, ${P.shine * 0.22})`);
-        sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        ctx.globalCompositeOperation = 'screen';
-        ctx.fillStyle = sheen;
-        ctx.fillRect(0, 0, W, H);
-        ctx.globalCompositeOperation = 'source-over';
+        // darker slate settling in at the top edge
+        g = fctx.createLinearGradient(0, 0, 0, FH * 0.3);
+        g.addColorStop(0, rgba(P.top, 0.85));
+        g.addColorStop(1, rgba(P.top, 0));
+        fctx.fillStyle = g; fctx.fillRect(0, 0, FW, FH * 0.3);
     }
 
     let fade = null, fadeFor = '';
     function makeFade() {
-        // the bottom 45% eases into the page background along a smoothstep curve
-        const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || P.base;
+        const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#232836';
         const hex = bg.replace('#', '');
         const rgb = [0, 2, 4].map(i => parseInt(hex.length === 3 ? hex[i / 2] + hex[i / 2] : hex.slice(i, i + 2), 16));
-        const start = H * 0.55;
-        fade = ctx.createLinearGradient(0, start, 0, H);
+        fade = ctx.createLinearGradient(0, H * 0.55, 0, H);
         for (let k = 0; k <= 16; k++) {
-            const x = k / 16;
-            const a = x * x * (3 - 2 * x);
+            const x = k / 16, a = x * x * (3 - 2 * x);
             fade.addColorStop(x, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a.toFixed(3)})`);
         }
         fadeFor = W + 'x' + H + bg;
@@ -190,7 +137,13 @@
         paintField(t);
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
-        paintGlass(t);
+        ctx.drawImage(field, 0, 0, W, H);
+        // grain on the haze, then the fade softens it away into the page
+        ctx.save();
+        ctx.fillStyle = grains[grainIndex];
+        ctx.translate((grainIndex * 37) % TILE, (grainIndex * 71) % TILE);
+        ctx.fillRect(-TILE, -TILE, W + TILE * 2, H + TILE * 2);
+        ctx.restore();
         const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
         if (!fade || fadeFor !== W + 'x' + H + bg) makeFade();
         ctx.fillStyle = fade;
@@ -199,10 +152,11 @@
 
     function frame(now) {
         if (running) raf = requestAnimationFrame(frame);
-        if (now - last < 32) return; // ~30 fps is plenty for slow motion, and easier on batteries
+        if (now - last < 32) return;
         const dt = Math.min(0.1, (now - last) / 1000 || 0);
         last = now;
         t += dt * 3;
+        if (now - lastGrain > 80) { grainIndex = (grainIndex + 1) % grains.length; lastGrain = now; }
         draw();
     }
     function start() {
@@ -220,7 +174,7 @@
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => { setup(); draw(); }, 150);
     });
-    document.addEventListener('themechange', () => { P = pick(); makeRibPattern(); fade = null; draw(); });
+    document.addEventListener('themechange', () => { P = pick(); makeGrain(); fade = null; draw(); });
 
     if (!reduceMotion) {
         new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(canvas);
