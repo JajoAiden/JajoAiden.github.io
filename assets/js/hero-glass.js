@@ -155,7 +155,7 @@
         if (now - last < 32) return;
         const dt = Math.min(0.1, (now - last) / 1000 || 0);
         last = now;
-        t += dt * 3;
+        t += dt * 4.5;
         if (now - lastGrain > 80) { grainIndex = (grainIndex + 1) % grains.length; lastGrain = now; }
         draw();
     }
