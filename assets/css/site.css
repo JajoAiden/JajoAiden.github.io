@@ -5,23 +5,25 @@
    ========================================================= */
 
 :root {
-    /* dark is the default: warm espresso, cream type, cognac leather accent */
-    --bg: #141110;
-    --surface: #1C1816;
-    --raise: #221D1A;
-    --text: #EFE8DF;
-    --muted: #A99E92;
-    --faint: #7D7369;
-    --line: rgba(239, 232, 223, 0.10);
-    --line-strong: rgba(239, 232, 223, 0.22);
-    --accent: #C08A5D;
-    --accent-hover: #D29D70;
-    --accent-ink: #1A110B;
-    --accent-tint: rgba(192, 138, 93, 0.13);
-    --edu: #6E5848;
-    --ok: #7FB894;
-    --ok-tint: rgba(127, 184, 148, 0.12);
-    --topbar: rgba(20, 17, 16, 0.86);
+    /* dark is the default: the navy of the hero image */
+    --bg: #08132E;
+    --surface: #0D1A3A;
+    --raise: #112044;
+    --text: #E9EDF5;
+    --muted: #9CA8C2;
+    --faint: #6F7C98;
+    --line: rgba(233, 237, 245, 0.10);
+    --line-strong: rgba(233, 237, 245, 0.22);
+    --accent: #B4C5EC;
+    --accent-hover: #D0DBF5;
+    --accent-ink: #08132E;
+    --accent-tint: rgba(180, 197, 236, 0.12);
+    --btn: #E9EDF5;
+    --btn-ink: #08132E;
+    --edu: #4A5F92;
+    --ok: #86C7A0;
+    --ok-tint: rgba(134, 199, 160, 0.12);
+    --topbar: rgba(8, 19, 46, 0.82);
     --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
     --wrap: 1080px;
@@ -29,22 +31,24 @@
     color-scheme: dark;
 }
 [data-theme="light"] {
-    --bg: #FAF7F2;
-    --surface: #F2EDE5;
+    --bg: #F6F7FA;
+    --surface: #ECEFF5;
     --raise: #FFFFFF;
-    --text: #1C1714;
-    --muted: #64594F;
-    --faint: #93877B;
-    --line: #E6DED3;
-    --line-strong: #CFC4B6;
-    --accent: #7A4A2B;
-    --accent-hover: #633A20;
+    --text: #0B1530;
+    --muted: #55607A;
+    --faint: #8A93A8;
+    --line: #E0E4EC;
+    --line-strong: #C6CDDA;
+    --accent: #1E3A78;
+    --accent-hover: #142B5C;
     --accent-ink: #FFFFFF;
-    --accent-tint: #F1E6DB;
-    --edu: #C3A88F;
+    --accent-tint: #E6ECF7;
+    --btn: #0B1530;
+    --btn-ink: #FFFFFF;
+    --edu: #9FB0D3;
     --ok: #2E7D4F;
     --ok-tint: #E7F2EA;
-    --topbar: rgba(250, 247, 242, 0.88);
+    --topbar: rgba(246, 247, 250, 0.88);
     color-scheme: light;
 }
 
@@ -118,7 +122,7 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); margin: 0; }
     font-size: 0.95rem; font-weight: 500; border: 1px solid transparent;
     transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
-.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary { background: var(--btn); color: var(--btn-ink); }
 .btn-primary:hover { background: var(--accent-hover); }
 .btn-outline { border-color: var(--line-strong); color: var(--text); background: transparent; }
 .btn-outline:hover { border-color: var(--text); }
@@ -301,39 +305,74 @@ html.theme-anim, html.theme-anim * { transition: background-color 0.35s var(--ea
 [data-theme="light"] .theme-toggle .i-sun { display: block; }
 [data-theme="light"] .theme-toggle .i-moon { display: none; }
 
-/* ---------- hero with the woven panel ---------- */
-.hero-grid { display: grid; gap: 48px; align-items: center; }
-@media (min-width: 960px) { .hero-grid { grid-template-columns: 1.35fr 1fr; gap: 64px; } }
-.status {
-    display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text);
-    padding: 5px 12px 5px 10px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 1.6rem;
+/* ---------- image hero ---------- */
+.hero-img { position: relative; background: #08132E; color: #E9EDF5; overflow: hidden; }
+.hero-img picture, .hero-img img { display: block; width: 100%; }
+.hero-img img { height: auto; }
+/* the image's edges fade into the page */
+.hero-img::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(8, 19, 46, 0), var(--bg));
 }
-.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-tint); }
-.weave {
-    position: relative; margin: 0; aspect-ratio: 5 / 4; border-radius: 14px; overflow: hidden;
-    background: #2A1A11;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+.hero-copy { padding: 8px 24px 64px; position: relative; z-index: 1; }
+.hero-copy .status { color: #E9EDF5; border-color: rgba(233, 237, 245, 0.16); }
+.hero-copy .lede { color: #A9B4CC; margin-top: 0; }
+.hero-copy .role { color: #A9B4CC; margin-bottom: 1.1rem; }
+.hero-copy .btn-primary { background: #E9EDF5; color: #08132E; }
+.hero-copy .btn-primary:hover { background: #FFFFFF; }
+.hero-copy .btn-outline { color: #E9EDF5; border-color: rgba(233, 237, 245, 0.28); }
+.hero-copy .btn-outline:hover { border-color: #E9EDF5; }
+@media (min-width: 900px) {
+    .hero-img { min-height: 0; }
+    /* text sits in the open space to the right of the name */
+    .hero-copy {
+        position: absolute; z-index: 2; top: 50%; transform: translateY(-46%);
+        left: 54%; right: 5%; max-width: 520px; padding: 0;
+    }
+    .hero-copy .lede { font-size: 1.08rem; }
 }
-[data-theme="light"] .weave { box-shadow: 0 30px 60px -32px rgba(60, 35, 20, 0.45); }
-.weave canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* stitched edge, like the seam on a wallet */
-.weave::after {
-    content: ""; position: absolute; inset: 9px; border-radius: 8px; pointer-events: none;
-    border: 1px dashed rgba(240, 214, 186, 0.28);
+@media (min-width: 900px) and (max-width: 1180px) {
+    .hero-copy .lede { font-size: 0.98rem; }
+    .hero-copy .status { margin-bottom: 1rem; }
+    .hero-copy .actions { margin-top: 1.5rem; }
 }
-.weave figcaption {
-    position: absolute; left: 18px; bottom: 16px; z-index: 1; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: rgba(245, 228, 210, 0.7);
-}
-@media (max-width: 959px) { .weave { aspect-ratio: 16 / 7; } }
-
-/* the same weave, tiny, as a mark in the footer */
-.mark { width: 18px; height: 18px; border-radius: 4px; display: inline-block; vertical-align: -4px; margin-right: 8px;
-    background:
-      linear-gradient(45deg, transparent 46%, rgba(0,0,0,0.35) 46%, rgba(0,0,0,0.35) 54%, transparent 54%) 0 0 / 6px 6px,
-      linear-gradient(-45deg, transparent 46%, rgba(0,0,0,0.25) 46%, rgba(0,0,0,0.25) 54%, transparent 54%) 0 0 / 6px 6px,
-      #7A4A2B; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.facts-band { padding: 8px 0 72px; }
+.facts-band .facts { margin-top: 0; }
 
 /* a little more warmth in the work list */
 .row .num, .tagline .num { color: var(--accent); font-weight: 600; }
+.row .metric b { color: var(--accent); }
 .eyebrow { color: var(--accent); }
+
+/* hero text details */
+.hero-copy .status {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem;
+    padding: 5px 12px 5px 10px; border: 1px solid rgba(233, 237, 245, 0.16); border-radius: 999px; margin: 0 0 1.4rem;
+    background: rgba(8, 19, 46, 0.4);
+}
+.hero-copy .status i { width: 7px; height: 7px; border-radius: 50%; background: #86C7A0; box-shadow: 0 0 0 3px rgba(134, 199, 160, 0.15); }
+.hero-copy .role { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.95rem; }
+.hero-copy .role .dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(233, 237, 245, 0.3); }
+.hero-copy .lede { margin-bottom: 0; }
+/* light mode: the navy hero ends on a clean edge instead of fading */
+[data-theme="light"] .hero-img::after { display: none; }
+[data-theme="light"] .hero-img { padding-bottom: 0; }
+@media (max-width: 899px) { [data-theme="light"] .hero-copy { background: #08132E; } }
+[data-theme="light"] .facts-band { padding-top: 56px; }
+
+/* contact: the woven leather once more, as a closing band */
+.contact {
+    position: relative; isolation: isolate; color: #E9EDF5; border-top: 0;
+    background: #08132E url("/assets/images/hero/weave.jpg") center / cover no-repeat;
+}
+.contact::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgba(8, 19, 46, 0.94) 0%, rgba(8, 19, 46, 0.78) 55%, rgba(8, 19, 46, 0.45) 100%);
+}
+.contact .display { color: #E9EDF5; }
+.contact .lede { color: #A9B4CC; }
+.contact .eyebrow { color: #B4C5EC; }
+.contact .email { color: #FFFFFF; }
+.contact .socials a { color: #A9B4CC; }
+.contact .socials a:hover { color: #FFFFFF; }

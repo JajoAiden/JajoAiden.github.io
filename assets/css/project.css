@@ -912,18 +912,18 @@ footer a:hover {
    charcoal type and navy accent. No glass, no blobs, no boxes.
    ========================================================= */
 :root {
-    --color-bg: #141110;
-    --color-text: #EFE8DF;
-    --color-text-light: #A99E92;
-    --color-accent: #C08A5D;
-    --color-accent-hover: #D29D70;
-    --color-border: rgba(239, 232, 223, 0.10);
-    --color-white: #1C1816;
-    --color-sky: #6E5848;
-    --color-sky-deep: #C08A5D;
-    --glass-surface: #1C1816;
-    --glass-surface-strong: #1C1816;
-    --glass-border: rgba(239, 232, 223, 0.10);
+    --color-bg: #08132E;
+    --color-text: #E9EDF5;
+    --color-text-light: #9CA8C2;
+    --color-accent: #B4C5EC;
+    --color-accent-hover: #D0DBF5;
+    --color-border: rgba(233, 237, 245, 0.10);
+    --color-white: #0D1A3A;
+    --color-sky: #4A5F92;
+    --color-sky-deep: #B4C5EC;
+    --glass-surface: #0D1A3A;
+    --glass-surface-strong: #0D1A3A;
+    --glass-border: rgba(233, 237, 245, 0.10);
     --glass-highlight: transparent;
     --glass-shadow: transparent;
     --glass-blur: none;
@@ -933,18 +933,18 @@ footer a:hover {
     --radius-sm: 6px;
 }
 [data-theme="light"] {
-    --color-bg: #FAF7F2;
-    --color-text: #1C1714;
-    --color-text-light: #64594F;
-    --color-accent: #7A4A2B;
-    --color-accent-hover: #633A20;
-    --color-border: #E6DED3;
+    --color-bg: #F6F7FA;
+    --color-text: #0B1530;
+    --color-text-light: #55607A;
+    --color-accent: #1E3A78;
+    --color-accent-hover: #142B5C;
+    --color-border: #E0E4EC;
     --color-white: #FFFFFF;
-    --color-sky: #C3A88F;
-    --color-sky-deep: #7A4A2B;
-    --glass-surface: #F2EDE5;
-    --glass-surface-strong: #F2EDE5;
-    --glass-border: #E6DED3;
+    --color-sky: #9FB0D3;
+    --color-sky-deep: #1E3A78;
+    --glass-surface: #ECEFF5;
+    --glass-surface-strong: #ECEFF5;
+    --glass-border: #E0E4EC;
 }
 body { font-size: 17px; line-height: 1.7; }
 .ambient, .portfolio-nav, .cs-head .hero-glass { display: none !important; }
