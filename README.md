@@ -6,7 +6,7 @@ Personal portfolio site for Aiden B. Jajo — data analytics projects, resume, a
 
 ## Built with
 
-Plain HTML, CSS, and vanilla JavaScript — no build step or framework. Fonts loaded from Google Fonts (Bricolage Grotesque, Inter).
+Plain HTML, CSS, and vanilla JavaScript — no build step or framework. Fonts loaded from Google Fonts (Newsreader on the homepage; Inter and Inter Tight on the inner pages).
 
 ## Structure
 
