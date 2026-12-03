@@ -6,16 +6,17 @@ Personal portfolio site for Aiden B. Jajo — data analytics projects, resume, a
 
 ## Built with
 
-Plain HTML, CSS, and vanilla JavaScript — no build step or framework. Fonts loaded from Google Fonts (Newsreader on the homepage; Inter and Inter Tight on the inner pages).
+Plain HTML, CSS, and vanilla JavaScript — no build step or framework. Fonts loaded from Google Fonts (Newsreader).
 
 ## Structure
 
 ```
 index.html              Homepage
+about.html, journey.html  About and timeline pages
 projects/                Case studies for each portfolio project
 assets/
-  css/                  Stylesheets (main.css for the homepage, project.css shared by all project pages)
-  js/                   Site behavior (nav, scroll reveal, mobile menu)
+  css/                  site.css, shared by About, Journey and the project pages (the homepage styles itself)
+  js/                   site.js (highlights the current section in the "On this page" list)
   images/               Portraits and project chart images
 documents/              Downloadable PDFs (resume, etc.)
 ```
