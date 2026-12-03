@@ -5,18 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | Aiden B. Jajo</title>
     <meta name="description" content="Aiden B. Jajo: data analyst in San Diego, M.S. Big Data Analytics at SDSU.">
-    <script>
-      (function () {
-        var t = 'dark';
-        try { t = localStorage.getItem('theme') || 'dark'; } catch (e) {}
-        document.documentElement.setAttribute('data-theme', t);
-      })();
-    </script>
-    <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="stylesheet" href="/assets/css/transitions.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/site.css">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTBVY4BP5W"></script>
@@ -28,29 +20,37 @@
     </script>
 </head>
 <body>
-    <header class="topbar">
-        <div class="topbar-inner">
-            <a href="/" class="topbar-name">Aiden B. Jajo</a>
-            <nav class="topbar-links" aria-label="Main"><a href="/about.html" aria-current="page">About</a><a href="/#work">Work</a><a href="/journey.html">Journey</a><a href="/#contact">Contact</a></nav>
-            <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">
-                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-            </button>
-            <button class="topbar-menu" type="button" aria-expanded="false" aria-controls="topbar-panel">Menu</button>
+<div class="shell page--about">
+    <aside class="side">
+        <div>
+            <a href="/" class="name">Aiden B. Jajo</a>
+            <p class="role">Data analyst<br>M.S. Big Data Analytics, SDSU</p>
         </div>
-        <nav class="topbar-panel" id="topbar-panel" aria-label="Main (mobile)"><a href="/about.html" aria-current="page">About</a><a href="/#work">Work</a><a href="/journey.html">Journey</a><a href="/#contact">Contact</a></nav>
-    </header>
-
-    <header class="page-head">
-        <canvas class="hero-glass" aria-hidden="true"></canvas>
+        
+        <div class="side-bottom">
+            <nav class="menu" aria-label="Main"><a href="/#work">Work</a><a href="/about.html" aria-current="page">About</a><a href="/journey.html">Journey</a><a href="/#contact">Contact</a></nav>
+            <a class="resume" href="/documents/resume.pdf">Resume (PDF) <span aria-hidden="true">↗</span></a>
+        </div>
+    </aside>
+    <header class="page-head head">
         <div class="container page-head-inner">
             <span class="eyebrow">About</span>
             <h1 class="page-title">I look for the story hiding in the numbers.</h1>
             <p class="page-lede">Computer Science graduate, now in SDSU's Big Data Analytics master's. Shaped by San Diego and a few years behind a pharmacy counter.</p>
         </div>
     </header>
-
-    <main class="page">
+    <aside class="panel">
+        <figure class="about-portrait reveal" style="--d: 120ms">
+                    <img src="/assets/images/portrait.png" alt="Painted portrait of Aiden B. Jajo" loading="lazy" />
+                </figure>
+        <dl class="kpis reveal">
+                <div class="kpi"><dd>3.75</dd><dt>GPA, Magna Cum Laude</dt></div>
+                <div class="kpi"><dd>B.S.</dd><dt>Computer Science, 2026</dt></div>
+                <div class="kpi"><dd>M.S.</dd><dt>Big Data Analytics, in progress</dt></div>
+                <div class="kpi"><dd>4</dd><dt>Portfolio projects</dt></div>
+            </dl>
+    </aside>
+    <main class="page body">
     <section id="about" class="section">
         <div class="container">
             <div class="about-grid">
@@ -73,16 +73,9 @@
                         people decide to do next.
                     </p>
                 </div>
-                <figure class="about-portrait reveal" style="--d: 120ms">
-                    <img src="/assets/images/portrait.png" alt="Painted portrait of Aiden B. Jajo" loading="lazy" />
-                </figure>
+                
             </div>
-            <dl class="kpis reveal">
-                <div class="kpi"><dd>3.75</dd><dt>GPA, Magna Cum Laude</dt></div>
-                <div class="kpi"><dd>B.S.</dd><dt>Computer Science, 2026</dt></div>
-                <div class="kpi"><dd>M.S.</dd><dt>Big Data Analytics, in progress</dt></div>
-                <div class="kpi"><dd>4</dd><dt>Portfolio projects</dt></div>
-            </dl>
+            
         </div>
     </section>
     <section id="goals" class="section">
@@ -120,8 +113,7 @@
         </div>
     </section>
     </main>
-
-    <footer class="footer">
+    <footer class="footer foot">
         <div class="container footer-inner">
             <span>&copy; 2026 Aiden B. Jajo</span>
             <nav class="footer-links" aria-label="Footer">
@@ -129,8 +121,7 @@
             </nav>
         </div>
     </footer>
-
-    <script src="/assets/js/main.js"></script>
-    <script src="/assets/js/hero-glass.js"></script>
+</div>
+    <script src="/assets/js/site.js"></script>
 </body>
 </html>
