@@ -59,6 +59,34 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('filtering')) clear(); });
 
+
+    // Scroll-in: section labels, paragraphs and entries rise into place as they reach the screen.
+    if ('IntersectionObserver' in window && document.documentElement.classList.contains('js') &&
+        !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        var revealSeen = new IntersectionObserver(function (list) {
+            list.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                en.target.classList.add('in');
+                revealSeen.unobserve(en.target);
+            });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.home .intro, .block').forEach(function (sec) {
+            var items = sec.classList.contains('intro') ? [sec] :
+                [sec.querySelector('h2')].concat(Array.prototype.slice.call(sec.querySelectorAll('.prose > p, p.prose, .hint, .entry, .skill-groups > div, .contact > div')));
+            items.forEach(function (el, i) {
+                if (!el) return;
+                el.classList.add('reveal');
+                el.style.transitionDelay = Math.min(i, 6) * 70 + 'ms';
+                el.addEventListener('transitionend', function done(e) { // hand control back to the skill filter's own fades
+                    if (e.propertyName !== 'transform') return;
+                    el.classList.remove('reveal', 'in'); el.style.transitionDelay = '';
+                    el.removeEventListener('transitionend', done);
+                });
+                revealSeen.observe(el);
+            });
+        });
+    }
+
     // Local time next to "San Diego, CA".
     var clock = document.getElementById('clock');
     if (clock && window.Intl) {
