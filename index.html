@@ -15,146 +15,117 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home.css">
 </head>
-<body class="home">
+<body>
 
-<header class="topbar">
-  <div class="topbar-in">
-    <a href="#top" class="topbar-name">Aiden B. Jajo</a>
-    <nav class="topnav" aria-label="Sections">
+<header class="nav-wrap">
+  <nav class="nav glass" aria-label="Sections">
+    <a href="#top" class="nav-name">Aiden B. Jajo</a>
+    <div class="topnav">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn" href="/documents/resume.pdf">Resume PDF</a>
-  </div>
+    </div>
+    <a class="pill-dark" href="/documents/resume.pdf">Resume</a>
+  </nav>
 </header>
 
-<main class="sheet" id="top">
+<main id="top">
 
   <section class="hero" aria-label="Introduction">
-    <canvas class="dots" aria-hidden="true"></canvas>
-    <div class="hero-in">
-      <p class="hero-kicker">Data analyst <span aria-hidden="true">·</span> San Diego, CA</p>
-      <h1>Aiden B.<br><span>Jajo</span></h1>
+    <div class="stripes" aria-hidden="true"><i class="s-orange"></i><i class="s-black"></i></div>
+    <div class="hero-card glass">
+      <div class="card-top mono"><span>Data analyst</span><span>San Diego, CA</span></div>
+      <h1>Aiden B. Jajo</h1>
+      <p class="lede">Computer Science graduate from SDSU, now in the M.S. Big Data Analytics program. I work in Python, SQL, Excel and Tableau.</p>
       <div class="hero-foot">
-        <p class="lede">Computer Science graduate from SDSU, now in the M.S. Big Data Analytics program. I work in Python, SQL, Excel and Tableau.</p>
-        <div>
-          <p class="status"><span class="dot" aria-hidden="true"></span>Open to full-time data analyst roles</p>
-          <ul class="links">
-            <li><a href="mailto:jajoaiden@icloud.com">Email</a></li>
-            <li><a href="https://www.linkedin.com/in/aidenjajo">LinkedIn</a></li>
-            <li><a href="https://github.com/JajoAiden">GitHub</a></li>
-            <li><a href="/documents/resume.pdf">Resume (PDF)</a></li>
-          </ul>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Open to full-time data analyst roles</p>
+        <div class="hero-links">
+          <a class="pill-dark" href="mailto:jajoaiden@icloud.com">Email me</a>
+          <a class="pill" href="https://www.linkedin.com/in/aidenjajo">LinkedIn</a>
+          <a class="pill" href="https://github.com/JajoAiden">GitHub</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="about" aria-labelledby="about-h">
-    <div class="band-in">
-      <h2 id="about-h">About</h2>
-      <div>
-        <p class="statement">Clean data.<br><em>Honest numbers.</em><br>Decisions people act on.</p>
-        <div class="notes">
-          <div>
-            <h3>Healthcare roots</h3>
-            <p>Billing, patient transport and pharmacy work taught me that every record ends up affecting someone's care.</p>
-          </div>
-          <div>
-            <h3>Careful with data</h3>
-            <p>I check figures against a source I trust before I believe them, and I say where a number could be wrong.</p>
-          </div>
-          <div>
-            <h3>Clear write-ups</h3>
-            <p>I write up every analysis so someone outside data can read it and decide what to do next.</p>
-          </div>
-        </div>
+  <section class="sec" id="about">
+    <p class="label mono">01 / About</p>
+    <div class="about glass">
+      <p class="statement">Clean data. <span>Honest numbers.</span> Decisions people act on.</p>
+      <div class="notes">
+        <div><h3>Healthcare roots</h3><p>Billing, patient transport and pharmacy work taught me that every record ends up affecting someone's care.</p></div>
+        <div><h3>Careful with data</h3><p>I check figures against a source I trust before I believe them, and I say where a number could be wrong.</p></div>
+        <div><h3>Clear write-ups</h3><p>I write up every analysis so someone outside data can read it and decide what to do next.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="projects">
-    <h2>Projects</h2>
-    <div class="block-body">
-      <p class="kicker">Work I’ve written up.</p>
-      <p class="hint">Select a project to see the details.</p>
+  <section class="sec" id="projects">
+    <p class="label mono">02 / Projects</p>
+    <h2>Work I've written up.</h2>
+    <div class="folders">
 
-      <details class="entry" data-skills="python pandas tableau">
-        <summary>
-          <span class="entry-main"><span class="entry-title">Medicare Part D generic adoption</span><span class="entry-sub">Independent project · 2026</span></span>
-          <span class="entry-fig">$3.84B</span>
-        </summary>
-        <div class="entry-body">
-          <p>Estimated how much Medicare could save each year if more prescriptions moved from brand-name drugs to their generic equivalents, using 2023 CMS Part D data.</p>
-          <ul>
-            <li>Classified drugs with generic alternatives and verified every equivalent against the FDA Orange Book.</li>
-            <li>Modeled savings at five conversion rates and checked totals against CMS published figures.</li>
-            <li>Found 93–99% brand utilization in top insulin products, and built Tableau dashboards for the state-level view.</li>
-          </ul>
-          <p class="tools">Python · pandas · Tableau · CMS data</p>
-          <a class="more" href="/projects/medicare-part-d.html">Read the full analysis →</a>
-        </div>
-      </details>
+      <a class="folder entry" href="/projects/medicare-part-d.html" data-skills="python pandas tableau" style="--back:#e55228">
+        <span class="f-back" aria-hidden="true"></span>
+        <span class="f-paper" aria-hidden="true"><span class="paper-fig">93–99%</span><span class="paper-cap">brand-name use in top insulin products, despite generics</span></span>
+        <span class="f-front glass">
+          <span class="f-meta mono"><span>Report</span><span>2026</span></span>
+          <span class="f-fig">$3.84B</span>
+          <span class="entry-title">Medicare Part D generic adoption</span>
+          <span class="f-sub">What Medicare could save each year if more prescriptions moved to generics.</span>
+          <span class="f-tools mono">Python · pandas · Tableau</span>
+        </span>
+      </a>
 
-      <details class="entry" data-skills="python pandas scikit-learn xgboost">
-        <summary>
-          <span class="entry-main"><span class="entry-title">Airline passenger satisfaction</span><span class="entry-sub">Classification model · 2026</span></span>
-          <span class="entry-fig">96%</span>
-        </summary>
-        <div class="entry-body">
-          <p>Predicted whether a passenger would be satisfied from 130,000 airline survey records.</p>
-          <ul>
-            <li>Cleaned the data: outlier removal, missing value imputation, categorical encoding and scaling.</li>
-            <li>Tuned and compared Random Forest and XGBoost with stratified splits. XGBoost reached 96% accuracy.</li>
-          </ul>
-          <p class="tools">Python · pandas · scikit-learn · XGBoost</p>
-          <a class="more" href="/projects/airline-satisfaction.html">Read the full analysis →</a>
-        </div>
-      </details>
+      <a class="folder entry" href="/projects/airline-satisfaction.html" data-skills="python pandas scikit-learn xgboost" style="--back:#1a1a19">
+        <span class="f-back" aria-hidden="true"></span>
+        <span class="f-paper" aria-hidden="true"><img src="/assets/images/airline/model-comparison.png" alt="" loading="lazy"></span>
+        <span class="f-front glass">
+          <span class="f-meta mono"><span>Model</span><span>2026</span></span>
+          <span class="f-fig">96%</span>
+          <span class="entry-title">Airline passenger satisfaction</span>
+          <span class="f-sub">Predicting satisfaction from 130,000 survey records with tuned XGBoost.</span>
+          <span class="f-tools mono">Python · scikit-learn · XGBoost</span>
+        </span>
+      </a>
 
-      <details class="entry" data-skills="python pandas scikit-learn">
-        <summary>
-          <span class="entry-main"><span class="entry-title">Credit card fraud detection</span><span class="entry-sub">Imbalanced classification · 2026</span></span>
-          <span class="entry-fig">76→95%</span>
-        </summary>
-        <div class="entry-body">
-          <p>Only 104 of 39,999 transactions were fraud, so a model that never flags anything is 99.7% accurate and useless. This project measured how much rebalancing the training data helps.</p>
-          <ul>
-            <li>Trained a baseline Random Forest, then retrained the same model on SMOTE-balanced data.</li>
-            <li>Fraud recall rose from 76% to 95%: one missed case out of 21 instead of five.</li>
-          </ul>
-          <p class="tools">Python · pandas · scikit-learn · imbalanced-learn</p>
-          <a class="more" href="/projects/fraud-detection.html">Read the full analysis →</a>
-        </div>
-      </details>
+      <a class="folder entry" href="/projects/fraud-detection.html" data-skills="python pandas scikit-learn" style="--back:#1a1a19">
+        <span class="f-back" aria-hidden="true"></span>
+        <span class="f-paper" aria-hidden="true"><img src="/assets/images/fraud/metric-comparison.png" alt="" loading="lazy"></span>
+        <span class="f-front glass">
+          <span class="f-meta mono"><span>Model</span><span>2026</span></span>
+          <span class="f-fig">76→95%</span>
+          <span class="entry-title">Credit card fraud detection</span>
+          <span class="f-sub">Fraud recall after rebalancing a 384:1 dataset with SMOTE.</span>
+          <span class="f-tools mono">Python · scikit-learn · SMOTE</span>
+        </span>
+      </a>
 
-      <details class="entry" data-skills="product">
-        <summary>
-          <span class="entry-main"><span class="entry-title">Mizavo</span><span class="entry-sub">Product · 2026</span></span>
-          <span class="entry-fig">Live</span>
-        </summary>
-        <div class="entry-body">
-          <p>A live trivia game for Twitch where the streamer plays against their own chat. I designed the product and built it with AI-assisted development.</p>
-          <p class="tools">Product design · Twitch integration</p>
-          <a class="more" href="https://mizavo.gg">Visit mizavo.gg →</a>
-        </div>
-      </details>
+      <a class="folder entry" href="https://mizavo.gg" data-skills="product" style="--back:#e55228">
+        <span class="f-back" aria-hidden="true"></span>
+        <span class="f-paper f-photo" aria-hidden="true"><img src="/assets/images/mizavo/mizavo-home.jpg" alt="" loading="lazy"></span>
+        <span class="f-front glass">
+          <span class="f-meta mono"><span>Product</span><span>Live</span></span>
+          <span class="f-fig">Mizavo</span>
+          <span class="entry-title">Live trivia for Twitch</span>
+          <span class="f-sub">A game where the streamer plays against their own chat. Designed and built by me.</span>
+          <span class="f-tools mono">mizavo.gg ↗</span>
+        </span>
+      </a>
     </div>
   </section>
 
-  <section class="block" id="experience">
-    <h2>Experience</h2>
-    <div class="block-body">
-      <p class="kicker">Working while studying, since 2020.</p>
+  <section class="sec" id="experience">
+    <p class="label mono">03 / Experience</p>
+    <h2>Working while studying, since 2020.</h2>
+    <div class="panel glass">
       <figure class="timeline" aria-label="Work and school since 2020: four jobs, mostly alongside an associate's degree, a bachelor's and now a master's.">
-      <figcaption>Work and school since 2020. Select a job below for details.</figcaption>
+      <figcaption>Work and school since 2020</figcaption>
       <ol class="tl">
         <li class="tl-row tl-row-work"><span class="tl-label"><b>Billing, IT &amp; Data</b> Mollison ADHC</span><span class="tl-track"><i class="tl-bar tl-work" style="left:9.80%;width:5.88%"></i></span></li>
         <li class="tl-row tl-row-work"><span class="tl-label"><b>Barista</b> Starbucks</span><span class="tl-track"><i class="tl-bar tl-work" style="left:15.69%;width:15.69%"></i></span></li>
@@ -166,6 +137,8 @@
       </ol>
       <div class="tl-axis"><span class="tl-labelpad"></span><span class="tl-years"><span style="left:0.00%">2020</span><span style="left:11.76%">’21</span><span style="left:23.53%">’22</span><span style="left:35.29%">’23</span><span style="left:47.06%">’24</span><span style="left:58.82%">’25</span><span style="left:70.59%">’26</span><span style="left:82.35%">’27</span><span style="left:94.12%">’28</span></span></div>
   </figure>
+    </div>
+    <div class="panel glass list">
 
       <details class="entry" data-skills="data-validation trend-analysis">
         <summary>
@@ -220,12 +193,8 @@
         </div>
       </details>
     </div>
-  </section>
-
-  <section class="block" id="education">
-    <h2>Education</h2>
-    <div class="block-body">
-      <p class="kicker">Computer science, then data.</p>
+    <h3 class="sub-h">Education</h3>
+    <div class="panel glass list">
       <div class="entry static" data-skills="python sql">
         <div class="entry-head">
           <span class="entry-main"><span class="entry-title">M.S. Big Data Analytics</span><span class="entry-sub">San Diego State University</span></span>
@@ -247,10 +216,10 @@
     </div>
   </section>
 
-  <section class="block" id="skills">
-    <h2>Skills</h2>
-    <div class="block-body">
-      <p class="kicker">What I work with.</p>
+  <section class="sec" id="skills">
+    <p class="label mono">04 / Skills</p>
+    <h2>What I work with.</h2>
+    <div class="panel glass">
       <p class="hint">Select a skill to see where I've used it.</p>
       <div class="skill-groups">
         <div><h3>Languages &amp; libraries</h3>
@@ -267,21 +236,22 @@
     </div>
   </section>
 
-  <section class="band band-end" id="contact" aria-labelledby="contact-h">
-    <div class="band-in">
-      <h2 id="contact-h">Contact</h2>
-      <div>
-        <p class="statement">Want to talk?<br><a class="big-link" href="mailto:jajoaiden@icloud.com">jajoaiden@icloud.com</a></p>
-        <dl class="contact">
-          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/aidenjajo">in/aidenjajo</a></dd></div>
-          <div><dt>GitHub</dt><dd><a href="https://github.com/JajoAiden">JajoAiden</a></dd></div>
-          <div><dt>Resume</dt><dd><a href="/documents/resume.pdf">Download PDF</a></dd></div>
-          <div><dt>Location</dt><dd>San Diego, CA <span id="clock"></span></dd></div>
-        </dl>
-        <footer class="footer">© 2026 Aiden B. Jajo</footer>
-      </div>
+  <section class="contact-sec" id="contact" aria-labelledby="contact-h">
+    <div class="stripes stripes-end" aria-hidden="true"><i class="s-orange"></i><i class="s-black"></i></div>
+    <div class="contact-card glass glass-dark">
+      <p class="label mono">05 / Contact</p>
+      <h2 id="contact-h">Want to talk?</h2>
+      <a class="big-mail" href="mailto:jajoaiden@icloud.com">jajoaiden@icloud.com</a>
+      <dl class="contact">
+        <div><dt class="mono">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/aidenjajo">in/aidenjajo</a></dd></div>
+        <div><dt class="mono">GitHub</dt><dd><a href="https://github.com/JajoAiden">JajoAiden</a></dd></div>
+        <div><dt class="mono">Resume</dt><dd><a href="/documents/resume.pdf">Download PDF</a></dd></div>
+        <div><dt class="mono">Local time</dt><dd>San Diego <span id="clock"></span></dd></div>
+      </dl>
     </div>
   </section>
+
+  <footer class="footer mono">© 2026 Aiden B. Jajo</footer>
 </main>
 
 <script src="/assets/js/site.js"></script>
