@@ -59,14 +59,45 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('filtering')) clear(); });
 
-    // About: the underline under the statement draws itself once, when it scrolls into view.
-    var mark = document.querySelector('.mark');
-    if (mark && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('js');
-        var markObs = new IntersectionObserver(function (es) {
-            if (es[0].isIntersecting) { mark.classList.add('in'); markObs.disconnect(); }
-        }, { threshold: 1 });
-        markObs.observe(mark);
+    // Hero: a field of dots drifting in a slow wave, like points on a scatter plot.
+    var cv = document.querySelector('.dots');
+    if (cv && cv.getContext) {
+        var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, t0 = performance.now(), running = false, raf = 0;
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var size = function () {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = cv.clientWidth; H = cv.clientHeight;
+            cv.width = W * dpr; cv.height = H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        var draw = function (now) {
+            var t = (now - t0) / 1000, gap = W < 700 ? 16 : 20;
+            ctx.clearRect(0, 0, W, H);
+            var x0 = W < 700 ? W * 0.3 : W * 0.48;
+            for (var x = x0; x < W + gap; x += gap) {
+                var k = (x - x0) / (W - x0); // 0 at the left edge of the field, 1 at the right
+                for (var y = gap / 2; y < H; y += gap) {
+                    var wave = Math.sin(x * 0.012 + t * 0.5) * 0.5 + Math.sin(y * 0.018 - t * 0.35 + x * 0.004) * 0.5;
+                    var v = (wave + 1) / 2; // 0..1
+                    var r = (0.5 + v * v * 2.2) * (0.35 + 0.65 * k);
+                    ctx.globalAlpha = (0.1 + 0.6 * v * v) * (0.3 + 0.7 * k);
+                    ctx.fillStyle = '#2c5a4b';
+                    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+                }
+            }
+            ctx.globalAlpha = 1;
+            if (running && !still) raf = requestAnimationFrame(draw);
+        };
+        var bandObs = new ResizeObserver(function () { size(); draw(performance.now()); });
+        bandObs.observe(cv);
+        if (!still && 'IntersectionObserver' in window) {
+            var visObs = new IntersectionObserver(function (es) {
+                running = es[0].isIntersecting;
+                cancelAnimationFrame(raf);
+                if (running) raf = requestAnimationFrame(draw);
+            });
+            visObs.observe(cv);
+        }
     }
 
     // Local time next to "San Diego, CA".

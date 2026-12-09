@@ -37,36 +37,44 @@
 
 <main class="sheet" id="top">
 
-  <section class="intro">
-    <div>
-      <h1>Aiden B. Jajo</h1>
-      <p class="lede">Data analyst in San Diego. Computer Science graduate from SDSU, now in the M.S. Big Data Analytics program.</p>
-      <p class="status"><span class="dot" aria-hidden="true"></span>Open to full-time data analyst roles</p>
-      <ul class="links">
-        <li><a href="mailto:jajoaiden@icloud.com">jajoaiden@icloud.com</a></li>
-        <li><a href="https://www.linkedin.com/in/aidenjajo">LinkedIn</a></li>
-        <li><a href="https://github.com/JajoAiden">GitHub</a></li>
-        <li><a href="/documents/resume.pdf">Resume (PDF)</a></li>
-      </ul>
+  <section class="hero" aria-label="Introduction">
+    <canvas class="dots" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="hero-kicker">Data analyst <span aria-hidden="true">·</span> San Diego, CA</p>
+      <h1>Aiden B.<br><span>Jajo</span></h1>
+      <div class="hero-foot">
+        <p class="lede">Computer Science graduate from SDSU, now in the M.S. Big Data Analytics program. I work in Python, SQL, Excel and Tableau.</p>
+        <div>
+          <p class="status"><span class="dot" aria-hidden="true"></span>Open to full-time data analyst roles</p>
+          <ul class="links">
+            <li><a href="mailto:jajoaiden@icloud.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/aidenjajo">LinkedIn</a></li>
+            <li><a href="https://github.com/JajoAiden">GitHub</a></li>
+            <li><a href="/documents/resume.pdf">Resume (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="block" id="about">
-    <h2>About</h2>
-    <div class="block-body">
-      <p class="statement">Before I analyzed healthcare data, I spent years <span class="mark">entering it.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9.5C40 4.5 95 3 140 5.2c22 1 40 2.6 57 4.6"/></svg></span></p>
-      <div class="notes">
-        <div>
-          <h3>Where I started</h3>
-          <p>Billing at an adult day health center, patient trips at Calpatient trips at Cal-Med, prescriptions#8209;Med, prescriptions at Mollison Pharmacy. Every one of those jobs ran on records that had to be right.</p>
-        </div>
-        <div>
-          <h3>How I work</h3>
-          <p>Start with the question someone actually needs answered. Check the data against a source I trust. Write it up so a non-analyst can act on it.</p>
-        </div>
-        <div>
-          <h3>What I'm after</h3>
-          <p>A full-time analyst role where the analysis changes a decision, not just a slide.</p>
+  <section class="band" id="about" aria-labelledby="about-h">
+    <div class="band-in">
+      <h2 id="about-h">About</h2>
+      <div>
+        <p class="statement">Clean data.<br><em>Honest numbers.</em><br>Decisions people act on.</p>
+        <div class="notes">
+          <div>
+            <h3>Healthcare roots</h3>
+            <p>Billing, patient transport and pharmacy work taught me that every record ends up affecting someone's care.</p>
+          </div>
+          <div>
+            <h3>Careful with data</h3>
+            <p>I check figures against a source I trust before I believe them, and I say where a number could be wrong.</p>
+          </div>
+          <div>
+            <h3>Clear write-ups</h3>
+            <p>I write up every analysis so someone outside data can read it and decide what to do next.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -75,6 +83,7 @@
   <section class="block" id="projects">
     <h2>Projects</h2>
     <div class="block-body">
+      <p class="kicker">Work I’ve written up.</p>
       <p class="hint">Select a project to see the details.</p>
 
       <details class="entry" data-skills="python pandas tableau">
@@ -143,6 +152,7 @@
   <section class="block" id="experience">
     <h2>Experience</h2>
     <div class="block-body">
+      <p class="kicker">Working while studying, since 2020.</p>
       <figure class="timeline" aria-label="Work and school since 2020: four jobs, mostly alongside an associate's degree, a bachelor's and now a master's.">
       <figcaption>Work and school since 2020. Select a job below for details.</figcaption>
       <ol class="tl">
@@ -215,6 +225,7 @@
   <section class="block" id="education">
     <h2>Education</h2>
     <div class="block-body">
+      <p class="kicker">Computer science, then data.</p>
       <div class="entry static" data-skills="python sql">
         <div class="entry-head">
           <span class="entry-main"><span class="entry-title">M.S. Big Data Analytics</span><span class="entry-sub">San Diego State University</span></span>
@@ -239,6 +250,7 @@
   <section class="block" id="skills">
     <h2>Skills</h2>
     <div class="block-body">
+      <p class="kicker">What I work with.</p>
       <p class="hint">Select a skill to see where I've used it.</p>
       <div class="skill-groups">
         <div><h3>Languages &amp; libraries</h3>
@@ -255,20 +267,21 @@
     </div>
   </section>
 
-  <section class="block" id="contact">
-    <h2>Contact</h2>
-    <div class="block-body">
-      <p class="prose">Email is the quickest way to reach me.</p>
-      <dl class="contact">
-        <div><dt>Email</dt><dd><a href="mailto:jajoaiden@icloud.com">jajoaiden@icloud.com</a></dd></div>
-        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/aidenjajo">in/aidenjajo</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href="https://github.com/JajoAiden">JajoAiden</a></dd></div>
-        <div><dt>Location</dt><dd>San Diego, CA <span class="muted" id="clock"></span></dd></div>
-      </dl>
+  <section class="band band-end" id="contact" aria-labelledby="contact-h">
+    <div class="band-in">
+      <h2 id="contact-h">Contact</h2>
+      <div>
+        <p class="statement">Want to talk?<br><a class="big-link" href="mailto:jajoaiden@icloud.com">jajoaiden@icloud.com</a></p>
+        <dl class="contact">
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/aidenjajo">in/aidenjajo</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/JajoAiden">JajoAiden</a></dd></div>
+          <div><dt>Resume</dt><dd><a href="/documents/resume.pdf">Download PDF</a></dd></div>
+          <div><dt>Location</dt><dd>San Diego, CA <span id="clock"></span></dd></div>
+        </dl>
+        <footer class="footer">© 2026 Aiden B. Jajo</footer>
+      </div>
     </div>
   </section>
-
-  <footer class="footer">© 2026 Aiden B. Jajo</footer>
 </main>
 
 <script src="/assets/js/site.js"></script>
