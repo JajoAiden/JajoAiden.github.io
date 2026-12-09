@@ -59,25 +59,14 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('filtering')) clear(); });
 
-    // Bands behind the glass cards drift sideways as you scroll, in opposite directions,
-    // so the frosted glass visibly refracts them. Off for reduced motion.
-    var bands = Array.prototype.slice.call(document.querySelectorAll('.stripes'));
-    if (bands.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var ticking = false;
-        var move = function () {
-            ticking = false;
-            var vh = window.innerHeight;
-            bands.forEach(function (b) {
-                var r = b.getBoundingClientRect();
-                var p = (r.top + r.height / 2 - vh / 2) / vh; // about -1..1 while on screen
-                if (p < -1.5 || p > 1.5) return;
-                var px = Math.round(p * 120);
-                b.children[0].style.setProperty('--shift', px + 'px');
-                b.children[1].style.setProperty('--shift', -px + 'px');
-            });
-        };
-        window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
-        move();
+    // The line chart behind each glass card draws itself once when it comes into view.
+    var charts = Array.prototype.slice.call(document.querySelectorAll('.chart'));
+    if (charts.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-draw');
+        var chartObs = new IntersectionObserver(function (es) {
+            es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); chartObs.unobserve(en.target); } });
+        }, { threshold: 0.25 });
+        charts.forEach(function (c) { chartObs.observe(c); });
     }
 
     // Local time next to "San Diego, CA".

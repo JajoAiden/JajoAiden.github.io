@@ -4,9 +4,9 @@
    so whatever sits behind it (the teal and caramel bands) stays visible and drifts on scroll. */
 :root{
   color-scheme:dark;
-  --bg:#15100c;--ink:#f1e7d6;--mute:#a8998a;--line:rgba(241,231,214,.12);
-  --teal:#2f7f78;--teal-hi:#6cc3b6;--caramel:#9a6440;--brown:#4a2f1e;
-  --accent:#6cc3b6;--accent-soft:rgba(108,195,182,.14);
+  --bg:#1c1815;--ink:#ece3d3;--mute:#a39886;--line:rgba(236,227,211,.12);
+  --teal:#4f9a90;--teal-hi:#7cc2b5;--caramel:#b89470;--brown:#3a2f27;
+  --accent:#7cc2b5;--accent-soft:rgba(124,194,181,.14);
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --r:28px;
@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;letter-spacing:-.005em;
-  background:var(--bg) radial-gradient(rgba(241,231,214,.09) 1px,transparent 1.3px) 0 0/22px 22px}
+  background:var(--bg) radial-gradient(rgba(236,227,211,.08) 1px,transparent 1.3px) 0 0/22px 22px}
 a{color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 img{max-width:100%;height:auto;display:block}
@@ -26,11 +26,11 @@ img{max-width:100%;height:auto;display:block}
   border:1px solid rgba(255,244,228,.22);border-radius:var(--r);
   box-shadow:inset 0 1.5px 0 rgba(255,246,232,.55),inset 0 -1px 0 rgba(255,246,232,.18),inset 1px 0 0 rgba(255,246,232,.12),inset -1px 0 0 rgba(255,246,232,.12),
     inset 0 0 22px rgba(255,246,232,.06),0 30px 60px -30px rgba(0,0,0,.7)}
-.glass-dark{background:linear-gradient(160deg,rgba(21,16,12,.35),rgba(21,16,12,.15))}
+.glass-dark{background:linear-gradient(160deg,rgba(28,24,21,.35),rgba(28,24,21,.15))}
 
 /* ---------- nav ---------- */
 .nav-wrap{position:sticky;top:14px;z-index:10;padding:0 20px}
-.nav.glass{background:linear-gradient(160deg,rgba(21,16,12,.72),rgba(21,16,12,.6))}
+.nav.glass{background:linear-gradient(160deg,rgba(28,24,21,.75),rgba(28,24,21,.62))}
 .nav{max-width:980px;margin:14px auto 0;display:flex;align-items:center;gap:24px;padding:8px 8px 8px 22px;border-radius:999px}
 .nav-name{font-weight:600;text-decoration:none;white-space:nowrap}
 .topnav{display:flex;gap:4px;margin-left:auto;font-size:14px}
@@ -42,11 +42,16 @@ img{max-width:100%;height:auto;display:block}
 .pill{background:rgba(255,246,232,.06);border:1px solid rgba(255,246,232,.22);box-shadow:inset 0 1px 0 rgba(255,246,232,.35)}
 .pill:hover,.pill-dark:hover{transform:translateY(-1px)}
 
-/* ---------- bands behind the glass ---------- */
-.stripes{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
-.stripes i{display:block;height:clamp(90px,13vw,150px);width:120vw;margin-left:-10vw;transform:translateX(var(--shift,0px));transition:transform .1s linear}
-.s-teal{background:var(--teal)}
-.s-caramel{background:var(--caramel)}
+/* ---------- the chart behind the glass ---------- */
+.chart{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.chart .area{fill:var(--teal);opacity:.32}
+.chart .l1{fill:none;stroke:var(--teal);stroke-width:5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.chart .l2{fill:none;stroke:var(--caramel);stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.chart circle{fill:var(--teal)}
+.js-draw .chart .l1,.js-draw .chart .l2{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1)}
+.js-draw .chart .area,.js-draw .chart circle{opacity:0;transition:opacity 1.2s ease 1.2s}
+.js-draw .chart.in .l1,.js-draw .chart.in .l2{stroke-dashoffset:0}
+.js-draw .chart.in .area{opacity:.32}.js-draw .chart.in circle{opacity:1}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:min(92vh,820px);display:grid;place-items:center;padding:72px 20px 64px;overflow:hidden}
@@ -88,7 +93,7 @@ img{max-width:100%;height:auto;display:block}
 .f-photo{padding:0}.f-photo img{object-fit:cover}
 .paper-fig{display:block;font-size:44px;font-weight:600;letter-spacing:-.04em;color:var(--teal);padding:8px 8px 0}
 .paper-cap{display:block;font:12px/1.4 var(--mono);color:#6b5a4a;padding:4px 8px}
-.folder .f-front{background:linear-gradient(160deg,rgba(21,16,12,.62),rgba(21,16,12,.78))}
+.folder .f-front{background:linear-gradient(160deg,rgba(28,24,21,.62),rgba(28,24,21,.8))}
 .f-front{position:absolute;left:0;right:0;bottom:0;height:64%;border-radius:22px;padding:18px 22px;display:flex;flex-direction:column}
 .f-meta{display:flex;justify-content:space-between;color:var(--mute);text-transform:uppercase}
 .f-fig{font-size:34px;line-height:1;font-weight:600;letter-spacing:-.04em;margin-top:auto}
@@ -103,7 +108,7 @@ img{max-width:100%;height:auto;display:block}
 .tl{list-style:none;margin:0;padding:0}
 .tl-row,.tl-axis{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:center}
 .tl-row{padding:6px 0;border-top:1px solid var(--line)}
-.tl-row-work+.tl-row-edu{border-top-color:rgba(241,231,214,.35)}
+.tl-row-work+.tl-row-edu{border-top-color:rgba(236,227,211,.35)}
 .tl-label{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl-label b{font-weight:600;color:var(--ink)}
 .tl-track{position:relative;height:14px}
@@ -112,7 +117,7 @@ img{max-width:100%;height:auto;display:block}
 .tl-edu{background:var(--teal-hi)}
 .tl-plan{border:1px dashed var(--teal-hi)}
 .tl-now::after{content:"";position:absolute;right:-5px;top:-3px;width:14px;height:14px;border-radius:50%;background:inherit;box-shadow:0 0 0 3px var(--bg)}
-.tl-years{position:relative;height:30px;border-top:1px solid rgba(241,231,214,.35)}
+.tl-years{position:relative;height:30px;border-top:1px solid rgba(236,227,211,.35)}
 .tl-years span{position:absolute;top:7px;font:11px var(--mono);color:var(--mute)}
 
 /* expandable rows */
@@ -178,4 +183,4 @@ body.filtering .list .entry.match{background:var(--accent-soft);box-shadow:-12px
   .contact-sec{padding:64px 14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.nav-wrap,.stripes,.hint,.skill-groups,.used{display:none!important}body{background:#fff;color:#111}.glass{box-shadow:none;background:#fff;border-color:#ddd;color:#111}}
+@media print{.nav-wrap,.chart,.hint,.skill-groups,.used{display:none!important}body{background:#fff;color:#111}.glass{box-shadow:none;background:#fff;border-color:#ddd;color:#111}}

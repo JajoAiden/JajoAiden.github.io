@@ -2,8 +2,8 @@
    espresso ground, cream text, teal accent, charts on cream plates. */
 :root{
   color-scheme:dark;
-  --bg:#15100c;--paper:#1e1712;--ink:#f1e7d6;--mute:#a8998a;--rule:rgba(241,231,214,.12);--soft:#241b15;
-  --accent:#6cc3b6;--accent-soft:rgba(108,195,182,.14);
+  --bg:#1c1815;--paper:#24201c;--ink:#ece3d3;--mute:#a39886;--rule:rgba(236,227,211,.12);--soft:#2a2420;
+  --accent:#7cc2b5;--accent-soft:rgba(124,194,181,.14);
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;
   --serif:var(--sans);
   /* names the case-study tables still reference inline */
@@ -11,7 +11,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg) radial-gradient(rgba(241,231,214,.08) 1px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg) radial-gradient(rgba(236,227,211,.07) 1px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
