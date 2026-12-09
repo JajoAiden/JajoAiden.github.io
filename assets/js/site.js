@@ -50,7 +50,7 @@
             entries.forEach(function (e) {
                 if ((' ' + e.dataset.skills + ' ').indexOf(' ' + skill + ' ') === -1) return;
                 e.classList.add('match');
-                names.push(e.dataset.name || e.querySelector('.entry-title').textContent);
+                names.push(e.querySelector('.entry-title').textContent);
             });
             if (used) used.innerHTML = '<strong>' + b.textContent + '</strong>: ' + names.join(', ') + ' <button type="button" class="linklike" id="clear-skill">Clear</button>';
             var c = document.getElementById('clear-skill');
@@ -59,21 +59,11 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('filtering')) clear(); });
 
-    // Glass sheets: About and the full Experience open in a dialog instead of a long scroll.
-    Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (btn) {
-        var d = document.getElementById(btn.dataset.open);
-        if (!d || !d.showModal) return;
-        btn.addEventListener('click', function () { d.showModal(); });
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('dialog'), function (d) {
-        d.addEventListener('click', function (e) { if (e.target === d || e.target.hasAttribute('data-close')) d.close(); });
-    });
-
     // Local time next to "San Diego, CA".
     var clock = document.getElementById('clock');
     if (clock && window.Intl) {
         var fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
-        var tick = function () { clock.textContent = '· ' + fmt.format(new Date()); };
+        var tick = function () { clock.textContent = '· ' + fmt.format(new Date()) + ' local time'; };
         tick(); setInterval(tick, 30000);
     }
 

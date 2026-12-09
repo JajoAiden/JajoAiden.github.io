@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#1c1815">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aiden B. Jajo | Data Analyst</title>
 <meta name="description" content="Aiden B. Jajo: data analyst in San Diego. Computer Science graduate, M.S. Big Data Analytics candidate at SDSU. Python, SQL, Tableau, Excel.">
@@ -16,126 +15,235 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/home.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body>
+<body class="home">
 
-<header class="nav-wrap">
-  <nav class="nav glass" aria-label="Main">
-    <a class="brand" href="#top">Aiden Jajo</a>
-    <div class="topnav">
-      <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-    </div>
-  </nav>
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="#top" class="topbar-name">Aiden B. Jajo</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="/documents/resume.pdf">Resume PDF</a>
+  </div>
 </header>
 
-<main id="top">
+<main class="sheet" id="top">
 
-  <section class="hero wrap" aria-label="Introduction">
-    <p class="kicker mono">Data Analyst <i>//</i> M.S. Big Data Analytics <i>//</i> San Diego <span id="clock"></span></p>
-    <h1>Aiden B. Jajo</h1>
-    <p class="lede">I turn messy records into clear numbers and write them up so people outside data can act on them.</p>
-    <div class="actions">
-      <a class="pill-solid" href="mailto:jajoaiden@icloud.com">Email me</a>
-      <a class="pill" href="/documents/resume.pdf">Resume PDF</a>
-    </div>
-    <p class="status"><span class="dot" aria-hidden="true"></span>Open to full-time data analyst roles</p>
-  </section>
-
-  <section class="wrap sec" id="about" aria-labelledby="about-h">
-    <h2 class="sec-h mono" id="about-h">About</h2>
-    <div class="panel glass about">
-      <p>I'm a Computer Science graduate from SDSU, now in the M.S. Big Data Analytics program. Before data, I worked in healthcare billing, patient transport and a pharmacy, where every record ends up affecting someone's care. That's where I learned to check a number before I trust it.</p>
-      <dl class="facts">
-        <div><dt class="mono">Tools</dt><dd>Python, pandas, SQL, scikit-learn, Tableau, Excel</dd></div>
-        <div><dt class="mono">Focus</dt><dd>Healthcare, cost and risk analysis</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="wrap sec" id="projects" aria-labelledby="proj-h">
-    <h2 class="sec-h mono" id="proj-h">Projects</h2>
-    <div class="panel glass table-wrap">
-      <table class="ptable">
-        <thead><tr><th scope="col">Project</th><th scope="col">Result</th><th scope="col" class="hide-sm">Tools</th><th scope="col"><span class="sr">Link</span></th></tr></thead>
-        <tbody>
-          <tr>
-            <th scope="row"><a href="/projects/medicare-part-d.html">Medicare Part D generics</a><span class="desc">Where switching to generics would save money, from 2023 CMS data.</span></th>
-            <td><span class="fig">$3.84B</span><span class="desc">potential savings, 454 drugs</span></td>
-            <td class="hide-sm mono">Python · pandas · Tableau</td>
-            <td class="go"><a href="/projects/medicare-part-d.html" aria-label="Read the Medicare Part D report">Report →</a></td>
-          </tr>
-          <tr>
-            <th scope="row"><a href="/projects/airline-satisfaction.html">Airline passenger satisfaction</a><span class="desc">Predicting satisfied passengers from 130,000 survey records.</span></th>
-            <td><span class="fig">96%</span><span class="desc">accuracy, tuned XGBoost</span></td>
-            <td class="hide-sm mono">Python · scikit-learn · XGBoost</td>
-            <td class="go"><a href="/projects/airline-satisfaction.html" aria-label="Read the airline satisfaction report">Report →</a></td>
-          </tr>
-          <tr>
-            <th scope="row"><a href="/projects/fraud-detection.html">Credit card fraud detection</a><span class="desc">Finding 104 fraud cases among 39,999 transactions.</span></th>
-            <td><span class="fig">76 → 95%</span><span class="desc">recall after SMOTE</span></td>
-            <td class="hide-sm mono">Python · scikit-learn</td>
-            <td class="go"><a href="/projects/fraud-detection.html" aria-label="Read the fraud detection report">Report →</a></td>
-          </tr>
-          <tr>
-            <th scope="row"><a href="https://mizavo.gg">Mizavo</a><span class="desc">A trivia game where a Twitch streamer plays against their own chat.</span></th>
-            <td><span class="fig">Live</span><span class="desc">at mizavo.gg</span></td>
-            <td class="hide-sm mono">Product</td>
-            <td class="go"><a href="https://mizavo.gg" aria-label="Visit mizavo.gg">Visit ↗</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="wrap sec" id="experience" aria-labelledby="exp-h">
-    <h2 class="sec-h mono" id="exp-h">Experience &amp; education</h2>
-    <div class="two">
-      <div class="panel glass">
-        <h3 class="mono sub">Work</h3>
-        <details class="job">
-          <summary><span class="role">Pharmacy Clerk</span><span class="org">Mollison Pharmacy</span><span class="when mono">2022 – Now</span></summary>
-          <ul><li>Process 300–400 prescription transactions a day in DigitalRX, keeping records accurate and consistent.</li><li>Investigate insurance rejections and documentation discrepancies; submit and track 10+ authorization requests a day.</li><li>Analyze historical prescription activity to anticipate inventory needs.</li></ul>
-        </details>
-        <details class="job">
-          <summary><span class="role">Transportation Analyst</span><span class="org">Cal-Med Transportation</span><span class="when mono">2021 – 2022</span></summary>
-          <ul><li>Maintained the Excel billing, scheduling and customer records behind daily reporting.</li><li>Reconciled transportation records against billing documentation.</li><li>Coordinated 50+ trips a day across seven drivers, adjusting routes around traffic and scheduling.</li></ul>
-        </details>
-        <details class="job">
-          <summary><span class="role">Barista</span><span class="org">Starbucks</span><span class="when mono">2021 – 2022</span></summary>
-          <ul><li>Part of the team that brought drive-thru times to the store's lowest ever.</li></ul>
-        </details>
-        <details class="job">
-          <summary><span class="role">Billing, IT &amp; Data</span><span class="org">Mollison Adult Day Health Center</span><span class="when mono">2020 – 2021</span></summary>
-          <ul><li>Handled insurance billing and day-to-day IT support.</li><li>Organized the company's data in Excel.</li></ul>
-        </details>
-      </div>
-      <div class="panel glass">
-        <h3 class="mono sub">Education</h3>
-        <div class="deg"><span class="role">M.S. Big Data Analytics</span><span class="org">San Diego State University</span><span class="when mono">Expected 2028</span></div>
-        <div class="deg"><span class="role">B.S. Computer Science</span><span class="org">San Diego State · 3.75 · Magna Cum Laude</span><span class="when mono">2026</span></div>
-        <div class="deg"><span class="role">A.S. Computer Science</span><span class="org">Grossmont College</span><span class="when mono">2024</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap sec" id="contact" aria-labelledby="contact-h">
-    <h2 class="sec-h mono" id="contact-h">Connect</h2>
-    <div class="panel glass contact">
-      <p class="contact-line">Hiring for a data analyst? I'd like to hear about it.</p>
+  <section class="intro">
+    <div>
+      <h1>Aiden B. Jajo</h1>
+      <p class="lede">Data analyst in San Diego. Computer Science graduate from SDSU, now in the M.S. Big Data Analytics program.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Open to full-time data analyst roles</p>
       <ul class="links">
-        <li><span class="mono">Email</span><a href="mailto:jajoaiden@icloud.com">jajoaiden@icloud.com</a></li>
-        <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/aidenjajo">in/aidenjajo</a></li>
-        <li><span class="mono">GitHub</span><a href="https://github.com/JajoAiden">JajoAiden</a></li>
-        <li><span class="mono">Resume</span><a href="/documents/resume.pdf">resume.pdf</a></li>
+        <li><a href="mailto:jajoaiden@icloud.com">jajoaiden@icloud.com</a></li>
+        <li><a href="https://www.linkedin.com/in/aidenjajo">LinkedIn</a></li>
+        <li><a href="https://github.com/JajoAiden">GitHub</a></li>
+        <li><a href="/documents/resume.pdf">Resume (PDF)</a></li>
       </ul>
     </div>
   </section>
 
-</main>
+  <section class="block" id="about">
+    <h2>About</h2>
+    <div class="block-body prose">
+      <p>I grew up in San Diego and have spent the last few years behind the counter of an independent pharmacy, processing hundreds of prescriptions a day and chasing down insurance rejections. That job is where I saw how much a clean record or a well-timed number changes what happens to a patient, and it is what pulled me toward data.</p>
+      <p>I work mostly in Python, SQL, Excel and Tableau. I like problems where the obvious metric is misleading, and I try to write up my work so that someone outside the field can act on it.</p>
+    </div>
+  </section>
 
-<footer class="wrap foot mono"><span>© 2026 Aiden B. Jajo</span><a href="#top">Back to top ↑</a></footer>
+  <section class="block" id="projects">
+    <h2>Projects</h2>
+    <div class="block-body">
+      <p class="hint">Select a project to see the details.</p>
+
+      <details class="entry" data-skills="python pandas tableau">
+        <summary>
+          <span class="entry-main"><span class="entry-title">Medicare Part D generic adoption</span><span class="entry-sub">Independent project · 2026</span></span>
+          <span class="entry-fig">$3.84B</span>
+        </summary>
+        <div class="entry-body">
+          <p>Estimated how much Medicare could save each year if more prescriptions moved from brand-name drugs to their generic equivalents, using 2023 CMS Part D data.</p>
+          <ul>
+            <li>Classified drugs with generic alternatives and verified every equivalent against the FDA Orange Book.</li>
+            <li>Modeled savings at five conversion rates and checked totals against CMS published figures.</li>
+            <li>Found 93–99% brand utilization in top insulin products, and built Tableau dashboards for the state-level view.</li>
+          </ul>
+          <p class="tools">Python · pandas · Tableau · CMS data</p>
+          <a class="more" href="/projects/medicare-part-d.html">Read the full analysis →</a>
+        </div>
+      </details>
+
+      <details class="entry" data-skills="python pandas scikit-learn xgboost">
+        <summary>
+          <span class="entry-main"><span class="entry-title">Airline passenger satisfaction</span><span class="entry-sub">Classification model · 2026</span></span>
+          <span class="entry-fig">96%</span>
+        </summary>
+        <div class="entry-body">
+          <p>Predicted whether a passenger would be satisfied from 130,000 airline survey records.</p>
+          <ul>
+            <li>Cleaned the data: outlier removal, missing value imputation, categorical encoding and scaling.</li>
+            <li>Tuned and compared Random Forest and XGBoost with stratified splits. XGBoost reached 96% accuracy.</li>
+          </ul>
+          <p class="tools">Python · pandas · scikit-learn · XGBoost</p>
+          <a class="more" href="/projects/airline-satisfaction.html">Read the full analysis →</a>
+        </div>
+      </details>
+
+      <details class="entry" data-skills="python pandas scikit-learn">
+        <summary>
+          <span class="entry-main"><span class="entry-title">Credit card fraud detection</span><span class="entry-sub">Imbalanced classification · 2026</span></span>
+          <span class="entry-fig">76→95%</span>
+        </summary>
+        <div class="entry-body">
+          <p>Only 104 of 39,999 transactions were fraud, so a model that never flags anything is 99.7% accurate and useless. This project measured how much rebalancing the training data helps.</p>
+          <ul>
+            <li>Trained a baseline Random Forest, then retrained the same model on SMOTE-balanced data.</li>
+            <li>Fraud recall rose from 76% to 95%: one missed case out of 21 instead of five.</li>
+          </ul>
+          <p class="tools">Python · pandas · scikit-learn · imbalanced-learn</p>
+          <a class="more" href="/projects/fraud-detection.html">Read the full analysis →</a>
+        </div>
+      </details>
+
+      <details class="entry" data-skills="product">
+        <summary>
+          <span class="entry-main"><span class="entry-title">Mizavo</span><span class="entry-sub">Product · 2026</span></span>
+          <span class="entry-fig">Live</span>
+        </summary>
+        <div class="entry-body">
+          <p>A live trivia game for Twitch where the streamer plays against their own chat. I designed the product and built it with AI-assisted development.</p>
+          <p class="tools">Product design · Twitch integration</p>
+          <a class="more" href="https://mizavo.gg">Visit mizavo.gg →</a>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <h2>Experience</h2>
+    <div class="block-body">
+
+      <details class="entry" data-skills="data-validation trend-analysis">
+        <summary>
+          <span class="entry-main"><span class="entry-title">Pharmacy Clerk</span><span class="entry-sub">Mollison Pharmacy · El Cajon, CA</span></span>
+          <span class="entry-when">Sep 2022 – Present</span>
+        </summary>
+        <div class="entry-body">
+          <ul>
+            <li>Process 300–400 prescription transactions a day in DigitalRX, keeping records accurate and consistent.</li>
+            <li>Investigate insurance rejections and documentation discrepancies, and submit and track 10+ authorization requests a day.</li>
+            <li>Analyze historical prescription activity to anticipate inventory needs.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="entry" data-skills="excel data-validation">
+        <summary>
+          <span class="entry-main"><span class="entry-title">Transportation Analyst</span><span class="entry-sub">Cal-Med Transportation · El Cajon, CA</span></span>
+          <span class="entry-when">Jun 2021 – Nov 2022</span>
+        </summary>
+        <div class="entry-body">
+          <ul>
+            <li>Maintained the Excel billing, scheduling and customer records behind daily reporting.</li>
+            <li>Reconciled transportation records against billing documentation.</li>
+            <li>Coordinated 50+ trips a day across seven drivers, adjusting routes around traffic and scheduling constraints.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="entry" data-skills="">
+        <summary>
+          <span class="entry-main"><span class="entry-title">Barista</span><span class="entry-sub">Starbucks</span></span>
+          <span class="entry-when">May 2021 – Sep 2022</span>
+        </summary>
+        <div class="entry-body">
+          <ul>
+            <li>Part of the team that brought drive-thru times to the store's lowest ever.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="entry" data-skills="excel">
+        <summary>
+          <span class="entry-main"><span class="entry-title">Billing, IT &amp; Data</span><span class="entry-sub">Mollison Adult Day Health Center</span></span>
+          <span class="entry-when">Nov 2020 – May 2021</span>
+        </summary>
+        <div class="entry-body">
+          <ul>
+            <li>Handled insurance billing and day-to-day IT support.</li>
+            <li>Organized the company's data in Excel.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <h2>Education</h2>
+    <div class="block-body">
+      <div class="entry static" data-skills="python sql">
+        <div class="entry-head">
+          <span class="entry-main"><span class="entry-title">M.S. Big Data Analytics</span><span class="entry-sub">San Diego State University</span></span>
+          <span class="entry-when">Expected May 2028</span>
+        </div>
+      </div>
+      <div class="entry static" data-skills="python sql">
+        <div class="entry-head">
+          <span class="entry-main"><span class="entry-title">B.S. Computer Science</span><span class="entry-sub">San Diego State University · 3.75 GPA, Magna Cum Laude, Dean's List</span></span>
+          <span class="entry-when">May 2026</span>
+        </div>
+      </div>
+      <div class="entry static" data-skills="sql">
+        <div class="entry-head">
+          <span class="entry-main"><span class="entry-title">A.S. Computer Science</span><span class="entry-sub">Grossmont College · 3.75 GPA</span></span>
+          <span class="entry-when">May 2024</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <h2>Skills</h2>
+    <div class="block-body">
+      <p class="hint">Select a skill to see where I've used it.</p>
+      <div class="skill-groups">
+        <div><h3>Languages &amp; libraries</h3>
+          <button type="button" data-skill="python">Python</button><button type="button" data-skill="pandas">pandas</button><button type="button" data-skill="sql">SQL</button><button type="button" data-skill="scikit-learn">scikit-learn</button><button type="button" data-skill="xgboost">XGBoost</button>
+        </div>
+        <div><h3>Reporting</h3>
+          <button type="button" data-skill="tableau">Tableau</button><button type="button" data-skill="excel">Excel</button>
+        </div>
+        <div><h3>Practice</h3>
+          <button type="button" data-skill="data-validation">Data validation</button><button type="button" data-skill="trend-analysis">Trend analysis</button>
+        </div>
+      </div>
+      <p class="used" id="used" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <h2>Contact</h2>
+    <div class="block-body">
+      <p class="prose">Email is the quickest way to reach me.</p>
+      <dl class="contact">
+        <div><dt>Email</dt><dd><a href="mailto:jajoaiden@icloud.com">jajoaiden@icloud.com</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/aidenjajo">in/aidenjajo</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/JajoAiden">JajoAiden</a></dd></div>
+        <div><dt>Location</dt><dd>San Diego, CA <span class="muted" id="clock"></span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer class="footer">© 2026 Aiden B. Jajo</footer>
+</main>
 
 <script src="/assets/js/site.js"></script>
 </body>
