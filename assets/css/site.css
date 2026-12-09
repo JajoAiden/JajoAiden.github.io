@@ -38,10 +38,10 @@ img{max-width:100%;height:auto}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .links{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px}
 /* the work-and-school timeline under the intro */
-.timeline{margin:48px 0 0}
+.timeline{margin:4px 0 28px}
 .timeline figcaption{font-size:13px;color:var(--mute);margin:0 0 10px}
 .tl{list-style:none;margin:0;padding:0}
-.tl-row,.tl-axis{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:center}
+.tl-row,.tl-axis{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:center}
 .tl-row{padding:5px 0;border-top:1px solid var(--rule)}
 .tl-row-work+.tl-row-edu{border-top-color:var(--mute)}
 .tl-label{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -104,7 +104,6 @@ body.filtering .entry.match{opacity:1;background:var(--accent-soft);box-shadow:-
   .sheet{padding:0 20px}
   .intro{padding:48px 0 36px}
   .lede{font-size:18px}
-  .timeline{margin-top:36px}
   .tl-row,.tl-axis{grid-template-columns:minmax(0,1fr);gap:2px}
   .tl-labelpad{display:none}
   .tl-years span:nth-child(even){display:none}
