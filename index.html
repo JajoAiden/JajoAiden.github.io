@@ -20,15 +20,9 @@
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body class="home">
-<div class="ground" aria-hidden="true">
-  <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-    <path class="l1" pathLength="1" d="M-20 640 C 90 610 150 520 250 540 S 400 650 500 580 S 640 360 760 400 S 900 520 1010 450 S 1160 250 1270 290 S 1400 220 1460 180"/>
-    <path class="l2" pathLength="1" d="M-20 760 C 120 730 190 690 300 700 S 470 760 580 690 S 720 560 840 590 S 990 650 1100 580 S 1260 470 1460 430"/>
-  </svg>
-</div>
 
 <header class="topbar">
-  <div class="topbar-in glass">
+  <div class="topbar-in">
     <a href="#top" class="topbar-name">Aiden B. Jajo</a>
     <nav class="topnav" aria-label="Sections">
       <a href="#about">About</a>
@@ -45,6 +39,7 @@
 <main class="sheet" id="top">
 
   <section class="intro">
+    <canvas class="flow" aria-hidden="true"></canvas>
     <div>
       <h1>Aiden B. Jajo</h1>
       <p class="lede">Data analyst in San Diego. Computer Science graduate from SDSU, now in the M.S. Big Data Analytics program.</p>
@@ -58,7 +53,7 @@
     </div>
   </section>
 
-  <section class="block glass" id="about">
+  <section class="block" id="about">
     <h2>About</h2>
     <div class="block-body prose">
       <p>I'm a data analyst in San Diego with a B.S. in Computer Science from SDSU, and I'm now in the M.S. Big Data Analytics program. I work mostly in Python, SQL, Excel and Tableau. My projects so far look at healthcare costs, customer satisfaction and fraud.</p>
@@ -66,7 +61,7 @@
     </div>
   </section>
 
-  <section class="block glass" id="projects">
+  <section class="block" id="projects">
     <h2>Projects</h2>
     <div class="block-body">
       <p class="hint">Select a project to see the details.</p>
@@ -134,7 +129,7 @@
     </div>
   </section>
 
-  <section class="block glass" id="experience">
+  <section class="block" id="experience">
     <h2>Experience</h2>
     <div class="block-body">
 
@@ -193,7 +188,7 @@
     </div>
   </section>
 
-  <section class="block glass" id="education">
+  <section class="block" id="education">
     <h2>Education</h2>
     <div class="block-body">
       <div class="entry static" data-skills="python sql">
@@ -217,7 +212,7 @@
     </div>
   </section>
 
-  <section class="block glass" id="skills">
+  <section class="block" id="skills">
     <h2>Skills</h2>
     <div class="block-body">
       <p class="hint">Select a skill to see where I've used it.</p>
@@ -236,7 +231,7 @@
     </div>
   </section>
 
-  <section class="block glass" id="contact">
+  <section class="block" id="contact">
     <h2>Contact</h2>
     <div class="block-body">
       <p class="prose">Email is the quickest way to reach me.</p>
@@ -253,5 +248,6 @@
 </main>
 
 <script src="/assets/js/site.js"></script>
+<script src="/assets/js/flow.js"></script>
 </body>
 </html>

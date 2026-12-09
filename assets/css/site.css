@@ -31,7 +31,11 @@ img{max-width:100%;height:auto}
 .topnav a:hover,.topnav a.on{color:var(--ink)}
 
 .sheet{max-width:920px;margin:0 auto;padding:0 32px}
-.intro{display:block;padding:88px 0 56px;border-bottom:1px solid var(--ink)}
+.intro{display:block;position:relative;isolation:isolate;padding:120px 0 128px;border-bottom:1px solid var(--ink)}
+/* the data-flow graphic: full width behind the header, quieter on the left where the text sits, faded at the bottom */
+.flow{position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;height:100%;pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,rgba(0,0,0,.14) 0,rgba(0,0,0,.14) 46%,#000 72%),linear-gradient(180deg,#000 80%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,rgba(0,0,0,.14) 0,rgba(0,0,0,.14) 46%,#000 72%) intersect,linear-gradient(180deg,#000 80%,transparent)}
 .intro h1{font:400 clamp(44px,6vw,64px)/1.02 var(--serif);letter-spacing:-.015em;margin:0}
 .lede{font-size:20px;line-height:1.5;margin:20px 0 0;max-width:34em;text-wrap:pretty}
 .status{display:inline-flex;align-items:center;gap:10px;margin:20px 0 0;font-size:14px;font-weight:500}
@@ -85,10 +89,11 @@ body.filtering .entry.match{opacity:1;background:var(--accent-soft);box-shadow:-
   .topnav{display:none}
   .topbar .btn{margin-left:auto}
   .sheet{padding:0 20px}
-  .intro{padding:48px 0 36px}
+  .intro{padding:48px 0 220px}
+  .flow{-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.1) 0,rgba(0,0,0,.1) 55%,#000 70%,#000 85%,transparent);mask:linear-gradient(180deg,rgba(0,0,0,.1) 0,rgba(0,0,0,.1) 55%,#000 70%,#000 85%,transparent)}
   .lede,.status,.links{grid-column:1/-1}
-  .lede{margin-top:0;font-size:18px}
-  .status,.links{margin-top:0}
+  .lede{margin-top:14px;font-size:18px}
+  .status,.links{margin-top:18px}
   .block{grid-template-columns:minmax(0,1fr);gap:12px;padding:36px 0}
   .entry summary,.entry-head{gap:16px}
   .entry-title{font-size:19px}
@@ -217,64 +222,10 @@ table{font-size:15px;font-variant-numeric:tabular-nums;border-collapse:collapse}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{
-  .topbar,.portrait,.hint,.skill-groups,.used,.side,.more{display:none!important}
+  .flow,.topbar,.portrait,.hint,.skill-groups,.used,.side,.more{display:none!important}
   body{background:#fff;color:#000}
   :root{--ink:#1d1b18;--mute:#555;--rule:#ddd;--accent:#2c5a4b}
   details.entry>.entry-body{display:block}
   .block{padding:18px 0;break-inside:avoid}
 }
 .linklike{font:inherit;font-size:14px;color:var(--accent);background:none;border:0;padding:0 0 0 8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-
-/* =============== clear glass (homepage) ===============
-   Apple-style clear glass: no blur. Each section is a nearly transparent pane with a lit rim
-   (bright top-left, a faint teal catch bottom-right) and a soft shadow, so it lifts off the page.
-   Panes are lightly tinted, like smoked glass, so the line behind them dims but stays visible.
-   Behind the panes, one faint teal line and one tan line draw themselves once, then sit still. */
-.ground{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
-  background:radial-gradient(60vw 50vh at 85% 10%,rgba(124,194,181,.07),transparent 70%),
-             radial-gradient(55vw 50vh at 5% 75%,rgba(184,148,112,.06),transparent 70%)}
-.ground svg{position:absolute;inset:0;width:100%;height:100%;
-  -webkit-mask:radial-gradient(ellipse 75% 70% at 55% 45%,#000 30%,transparent 85%);mask:radial-gradient(ellipse 75% 70% at 55% 45%,#000 30%,transparent 85%)}
-.ground path{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s cubic-bezier(.4,0,.2,1) .3s forwards}
-.ground .l1{stroke:#7cc2b5;opacity:.3}
-.ground .l2{stroke:#b89470;opacity:.22;animation-delay:.9s}
-@keyframes draw{to{stroke-dashoffset:0}}
-
-.glass{position:relative;border-radius:22px;
-  background:linear-gradient(160deg,rgba(236,227,211,.06),rgba(236,227,211,.012) 45%,rgba(124,194,181,.025)),rgba(20,17,14,.5);
-  box-shadow:inset 0 1px 0 rgba(255,250,240,.10),inset 0 -1px 0 rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.25),0 24px 48px -28px rgba(0,0,0,.6)}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,250,240,.30),rgba(255,250,240,.06) 30%,rgba(255,250,240,0) 55%,rgba(124,194,181,.10) 80%,rgba(124,194,181,.28));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-
-/* nav becomes a floating glass bar */
-.home .topbar{background:none;border:0;backdrop-filter:none;padding:12px 20px 0}
-.home .topbar-in{max-width:920px;padding:10px 14px 10px 24px;border-radius:999px;background:linear-gradient(160deg,rgba(46,40,35,.98),rgba(30,26,22,.97))}
-.home .btn,.home .skill-groups button{border-radius:999px}
-.home .btn{border-color:rgba(236,227,211,.35);background:rgba(236,227,211,.04);box-shadow:inset 0 1px 0 rgba(255,250,240,.12)}
-.home .btn:hover{background:var(--ink);color:var(--bg)}
-
-.home .sheet{max-width:960px;padding:0 20px}
-.home .intro{padding:96px 32px 64px;border-bottom:0}
-.home .status{padding:6px 14px 6px 12px;border-radius:999px;background:rgba(124,194,181,.07);box-shadow:inset 0 0 0 1px rgba(124,194,181,.22),inset 0 1px 0 rgba(255,250,240,.08)}
-.home .block{padding:40px 32px;margin:0 0 20px;border-bottom:0}
-.home .skill-groups button{background:rgba(236,227,211,.04);border-color:rgba(236,227,211,.14);box-shadow:inset 0 1px 0 rgba(255,250,240,.07)}
-.home .skill-groups button:hover{border-color:rgba(236,227,211,.5)}
-.home .skill-groups button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
-.home .entry.match{border-radius:10px}
-.home .footer{padding:28px 32px 48px}
-@media(max-width:760px){
-  .home .topbar{padding:8px 10px 0}
-  .home .topbar-in{padding:8px 8px 8px 18px}
-  .home .sheet{padding:0 10px}
-  .home .intro{padding:48px 14px 40px}
-  .home .lede{margin-top:14px}
-  .home .status{margin-top:18px}
-  .home .links{margin-top:18px}
-  .home .block{padding:28px 20px;border-radius:18px;margin-bottom:12px}
-  .home .footer{padding:24px 14px 40px}
-}
-@media(prefers-reduced-motion:reduce){.ground path{animation:none;stroke-dashoffset:0}}
-@media print{.ground{display:none}.glass{background:none;box-shadow:none}.glass::before{display:none}.home .block{padding:18px 0}}
