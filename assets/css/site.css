@@ -1,10 +1,10 @@
 /* aidenjajo.com: one stylesheet for the homepage and the case studies.
-   A resume set on warm paper: Newsreader for names and headings, IBM Plex Sans for everything you read.
-   One accent (deep green) for links and the skill highlight. Thin rules, no shadows, no effects. */
+   A resume in dark mode (coffee and sea glass): Newsreader for names and headings, IBM Plex Sans for everything you read.
+   One accent (sea-glass teal) for links and the skill highlight. Thin rules, no shadows, no effects. */
 :root{
-  color-scheme:light;
-  --bg:#faf8f3;--paper:#fffdf8;--ink:#1d1b18;--mute:#6a655d;--rule:#e3ddd1;--soft:#f1ece1;
-  --accent:#2c5a4b;--accent-soft:#e3ece6;
+  color-scheme:dark;
+  --bg:#1c1815;--paper:#231e1a;--ink:#ece3d3;--mute:#a39886;--rule:#3a332c;--soft:#2a241f;
+  --accent:#7cc2b5;--accent-soft:rgba(124,194,181,.14);--plate:#f6efe3;
   --serif:Newsreader,Georgia,"Times New Roman",serif;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   /* names the case-study tables still reference inline */
@@ -70,7 +70,7 @@ details.entry[open] .entry-title::after{content:"−"}
 .skill-groups h3{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 8px}
 .skill-groups button{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:6px 12px;margin:0 8px 8px 0;cursor:pointer}
 .skill-groups button:hover{border-color:var(--ink)}
-.skill-groups button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.skill-groups button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .used{font-size:15px;margin:10px 0 0;min-height:1.6em}
 body.filtering .entry{opacity:.38}
 body.filtering .entry.match{opacity:1;background:var(--accent-soft);box-shadow:-12px 0 0 var(--accent-soft),12px 0 0 var(--accent-soft)}
@@ -148,7 +148,7 @@ body.filtering .entry.match{opacity:1;background:var(--accent-soft);box-shadow:-
 .body li::marker{color:var(--mute)}
 strong,b{font-weight:600}
 
-.tableau-viz{margin:32px 0!important;background:#fff;border:1px solid var(--rule);padding:12px;max-width:none!important}
+.tableau-viz{margin:32px 0!important;background:var(--plate);border:1px solid var(--rule);padding:12px;max-width:none!important}
 .tableau-viz img{display:block;width:100%}
 .cs-hero{margin-top:8px!important}
 
@@ -171,7 +171,7 @@ strong,b{font-weight:600}
 .exec-cta-link svg{width:14px;height:14px}
 
 .callout{border-left:2px solid var(--accent);background:var(--paper);padding:14px 20px;margin:28px 0}
-.callout.warning{border-left-color:#9a6a1f}
+.callout.warning{border-left-color:#b89470}
 .callout p:last-child{margin-bottom:0}
 .recommendation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0}
 .recommendation-card{border-top:1px solid var(--ink);padding-top:14px;font-size:15.5px}
@@ -218,7 +218,8 @@ table{font-size:15px;font-variant-numeric:tabular-nums;border-collapse:collapse}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{
   .topbar,.portrait,.hint,.skill-groups,.used,.side,.more{display:none!important}
-  body{background:#fff}
+  body{background:#fff;color:#000}
+  :root{--ink:#1d1b18;--mute:#555;--rule:#ddd;--accent:#2c5a4b}
   details.entry>.entry-body{display:block}
   .block{padding:18px 0;break-inside:avoid}
 }
