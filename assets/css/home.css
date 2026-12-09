@@ -43,8 +43,10 @@ img{max-width:100%;height:auto;display:block}
 .pill:hover,.pill-dark:hover{transform:translateY(-1px)}
 
 /* ---------- the chart behind the glass ---------- */
-.chart{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.chart .area{fill:var(--teal);opacity:.32}
+.chart{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 96%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 45%,transparent 96%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.chart .area{fill:url(#chart-fade);opacity:.32}
 .chart .l1{fill:none;stroke:var(--teal);stroke-width:5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .chart .l2{fill:none;stroke:var(--caramel);stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .chart circle{fill:var(--teal)}
