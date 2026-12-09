@@ -50,7 +50,7 @@
             entries.forEach(function (e) {
                 if ((' ' + e.dataset.skills + ' ').indexOf(' ' + skill + ' ') === -1) return;
                 e.classList.add('match');
-                names.push(e.querySelector('.entry-title').textContent);
+                names.push(e.dataset.name || e.querySelector('.entry-title').textContent);
             });
             if (used) used.innerHTML = '<strong>' + b.textContent + '</strong>: ' + names.join(', ') + ' <button type="button" class="linklike" id="clear-skill">Clear</button>';
             var c = document.getElementById('clear-skill');
@@ -59,21 +59,21 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('filtering')) clear(); });
 
-    // The line chart behind each glass card draws itself once when it comes into view.
-    var charts = Array.prototype.slice.call(document.querySelectorAll('.chart'));
-    if (charts.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('js-draw');
-        var chartObs = new IntersectionObserver(function (es) {
-            es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); chartObs.unobserve(en.target); } });
-        }, { threshold: 0.25 });
-        charts.forEach(function (c) { chartObs.observe(c); });
-    }
+    // Glass sheets: About and the full Experience open in a dialog instead of a long scroll.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (btn) {
+        var d = document.getElementById(btn.dataset.open);
+        if (!d || !d.showModal) return;
+        btn.addEventListener('click', function () { d.showModal(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('dialog'), function (d) {
+        d.addEventListener('click', function (e) { if (e.target === d || e.target.hasAttribute('data-close')) d.close(); });
+    });
 
     // Local time next to "San Diego, CA".
     var clock = document.getElementById('clock');
     if (clock && window.Intl) {
         var fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
-        var tick = function () { clock.textContent = '· ' + fmt.format(new Date()) + ' local time'; };
+        var tick = function () { clock.textContent = '· ' + fmt.format(new Date()); };
         tick(); setInterval(tick, 30000);
     }
 
