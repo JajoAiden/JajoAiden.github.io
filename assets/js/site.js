@@ -59,6 +59,16 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('filtering')) clear(); });
 
+    // About: the underline under the statement draws itself once, when it scrolls into view.
+    var mark = document.querySelector('.mark');
+    if (mark && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js');
+        var markObs = new IntersectionObserver(function (es) {
+            if (es[0].isIntersecting) { mark.classList.add('in'); markObs.disconnect(); }
+        }, { threshold: 1 });
+        markObs.observe(mark);
+    }
+
     // Local time next to "San Diego, CA".
     var clock = document.getElementById('clock');
     if (clock && window.Intl) {

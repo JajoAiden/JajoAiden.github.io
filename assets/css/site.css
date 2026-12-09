@@ -60,6 +60,16 @@ img{max-width:100%;height:auto}
 .prose{font-size:17px;line-height:1.65;max-width:38em}
 .prose p{margin:0 0 14px}
 .prose p:last-child{margin:0}
+.statement{font:400 clamp(28px,3.6vw,38px)/1.22 var(--serif);letter-spacing:-.01em;margin:0 0 36px;max-width:20em;text-wrap:balance}
+.mark{position:relative;white-space:nowrap}
+.mark svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.32em;overflow:visible}
+.mark path{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.js .mark path{stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1) .25s}
+.js .mark.in path{stroke-dashoffset:0}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.notes>div{border-top:1px solid var(--ink);padding-top:12px}
+.notes h3{font-size:14px;font-weight:600;margin:0 0 6px}
+.notes p{font-size:15px;line-height:1.6;color:var(--mute);margin:0}
 .hint{font-size:14px;color:var(--mute);margin:0 0 8px}
 
 .entry{border-top:1px solid var(--rule);transition:opacity .2s,background-color .2s}
@@ -112,6 +122,8 @@ body.filtering .entry.match{opacity:1;background:var(--accent-soft);box-shadow:-
   .entry-title{font-size:19px}
   .entry-fig{font-size:21px}
   .contact{grid-template-columns:minmax(0,1fr)}
+  .notes{grid-template-columns:minmax(0,1fr);gap:20px}
+  .statement{margin-bottom:28px}
 }
 
 /* =============== case studies =============== */
