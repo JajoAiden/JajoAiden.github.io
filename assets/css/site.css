@@ -31,13 +31,29 @@ img{max-width:100%;height:auto}
 .topnav a:hover,.topnav a.on{color:var(--ink)}
 
 .sheet{max-width:920px;margin:0 auto;padding:0 32px}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:48px;align-items:end;padding:88px 0 56px;border-bottom:1px solid var(--ink)}
+.intro{padding:88px 0 48px;border-bottom:1px solid var(--ink)}
 .intro h1{font:400 clamp(44px,6vw,64px)/1.02 var(--serif);letter-spacing:-.015em;margin:0}
 .lede{font-size:20px;line-height:1.5;margin:20px 0 0;max-width:34em;text-wrap:pretty}
 .status{display:inline-flex;align-items:center;gap:10px;margin:20px 0 0;font-size:14px;font-weight:500}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .links{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px}
-.portrait{display:block;width:168px;aspect-ratio:1145/1374;object-fit:cover;background:var(--soft)}
+/* the work-and-school timeline under the intro */
+.timeline{margin:48px 0 0}
+.timeline figcaption{font-size:13px;color:var(--mute);margin:0 0 10px}
+.tl{list-style:none;margin:0;padding:0}
+.tl-row,.tl-axis{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:center}
+.tl-row{padding:5px 0;border-top:1px solid var(--rule)}
+.tl-row-work+.tl-row-edu{border-top-color:var(--mute)}
+.tl-label{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-label b{font-weight:500;color:var(--ink)}
+.tl-track{position:relative;height:14px}
+.tl-bar,.tl-plan{position:absolute;top:4px;height:6px;border-radius:1px}
+.tl-work{background:var(--ink)}
+.tl-edu{background:var(--accent)}
+.tl-plan{border:1px dashed var(--accent);background:none;height:6px}
+.tl-now::after{content:"";position:absolute;right:-4px;top:-2px;width:10px;height:10px;border-radius:50%;background:inherit;box-shadow:0 0 0 2px var(--bg)}
+.tl-years{position:relative;height:30px;border-top:1px solid var(--ink)}
+.tl-years span{position:absolute;top:6px;font-size:12px;color:var(--mute);font-style:normal;font-variant-numeric:tabular-nums}
 
 .block{display:grid;grid-template-columns:168px minmax(0,1fr);gap:48px;padding:48px 0;border-bottom:1px solid var(--rule)}
 .block h2{font:500 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:6px 0 0}
@@ -86,13 +102,12 @@ body.filtering .entry.match{opacity:1;background:var(--accent-soft);box-shadow:-
   .topnav{display:none}
   .topbar .btn{margin-left:auto}
   .sheet{padding:0 20px}
-  .intro{grid-template-columns:minmax(0,1fr) 96px;gap:20px;padding:48px 0 36px;align-items:start}
-  .intro>div{display:contents}
-  .intro h1{grid-column:1;align-self:end}
-  .portrait{grid-column:2;grid-row:1;width:96px}
-  .lede,.status,.links{grid-column:1/-1}
-  .lede{margin-top:0;font-size:18px}
-  .status,.links{margin-top:0}
+  .intro{padding:48px 0 36px}
+  .lede{font-size:18px}
+  .timeline{margin-top:36px}
+  .tl-row,.tl-axis{grid-template-columns:minmax(0,1fr);gap:2px}
+  .tl-labelpad{display:none}
+  .tl-years span:nth-child(even){display:none}
   .block{grid-template-columns:minmax(0,1fr);gap:12px;padding:36px 0}
   .entry summary,.entry-head{gap:16px}
   .entry-title{font-size:19px}
@@ -221,7 +236,7 @@ table{font-size:15px;font-variant-numeric:tabular-nums;border-collapse:collapse}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{
-  .topbar,.portrait,.hint,.skill-groups,.used,.side,.more{display:none!important}
+  .topbar,.hint,.skill-groups,.used,.side,.more{display:none!important}
   body{background:#fff}
   details.entry>.entry-body{display:block}
   .block{padding:18px 0;break-inside:avoid}
