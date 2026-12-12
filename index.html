@@ -20,7 +20,7 @@
 <style>
 /* VOICE  calm resume for a data analyst; quiet, exact, one idea in motion
    IDEA   the page is a dataset being cleaned: records in the hero, column names in the headings
-   PICTURE a cloud of cream dots that drops its outliers and duplicates and settles into a dot chart
+   PICTURE type-led hero; the data feel comes from self-cleaning headings and real-number charts
    COLOUR near-black ground, cream ink, cream at lower strength for everything secondary; no accent yet
    TYPE   Inter Tight for words, JetBrains Mono only for raw values and the one code line
    LAYOUT short pinned hero, then plain sections that flow in from the sides */
@@ -38,8 +38,8 @@ p{margin:0 0 1em}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:92svh;max-width:calc(1180px + 2 * max(5vw,16px));margin:0 auto;padding:120px max(5vw,16px) 72px}
-.hero h1{font-size:clamp(56px,7.4vw,112px);line-height:.93;letter-spacing:-.05em}
+.hero{display:flex;flex-direction:column;justify-content:center;min-height:86svh;max-width:calc(1180px + 2 * max(5vw,16px));margin:0 auto;padding:120px max(5vw,16px) 72px}
+.hero h1{font-size:clamp(56px,9vw,132px);line-height:.93;letter-spacing:-.05em}
 .lede{font-size:clamp(18px,1.6vw,21px);max-width:27em;margin:22px 0 0;color:color-mix(in srgb,var(--ink) 76%,var(--bg))}
 .words{display:flex;flex-wrap:wrap;gap:4px 16px;margin:20px 0 30px;font-size:clamp(20px,2.1vw,27px);letter-spacing:-.02em}
 .words b{font-weight:500}
@@ -48,16 +48,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
 .btn:active{transform:scale(.97)}
-.plot{position:relative;aspect-ratio:5/4;border:1px solid var(--line);border-radius:18px;background:var(--bg2);overflow:hidden}
-.plot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ph{position:absolute;z-index:2;inset:16px 18px auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font:12.5px var(--mono);color:var(--mute)}
-.ph button{all:unset;cursor:pointer;color:var(--mute);padding:6px 10px;margin:-6px -10px;border-radius:8px;transition:color .3s,opacity .4s}
-.ph button:hover{color:var(--ink)}.ph button:focus-visible{outline:2px solid var(--ink)}
-.meta{position:absolute;z-index:2;left:18px;right:18px;bottom:14px;font:12px/1.7 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
-.meta .c{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta i{font-style:normal;color:var(--ink)}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:112px;gap:40px}.plot{aspect-ratio:4/3}}
-@media(max-width:600px){.meta{font-size:11px}.ph{font-size:11.5px}}
+@media(max-width:900px){.hero{min-height:78svh;padding-top:112px}}
 
 /* sections */
 .sec{padding:clamp(72px,9vw,128px) max(5vw,16px);border-top:1px solid var(--line)}
@@ -137,20 +128,15 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </style>
 </head>
 <body>
-<nav class="nav"><a class="me" href="#top">Aiden Jajo</a><a class="l" href="#about">About</a><a class="l" href="#projects">Projects</a><a class="l" href="#experience">Experience</a><a class="l" href="#contact">Contact</a></nav>
+<nav class="nav"><a class="me" href="#top">Aiden B. Jajo</a><a class="l" href="#about">About</a><a class="l" href="#projects">Projects</a><a class="l" href="#experience">Experience</a><a class="l" href="#contact">Contact</a></nav>
 
 <section class="hero" id="top">
  <div>
-  <h1>Aiden<br>Jajo</h1>
+  <h1>Aiden B.<br>Jajo</h1>
   <p class="lede">Data analyst in San Diego. Computer Science graduate from SDSU, now in the M.S. Big Data Analytics program.</p>
   <div class="words"><b>Analytical.</b><b>Resourceful.</b><b>Driven.</b></div>
   <div class="btns"><a class="btn p" href="#projects">See my work</a><a class="btn" href="/documents/resume.pdf">Resume (PDF)</a></div>
  </div>
- <figure class="plot" id="plot" style="margin:0" aria-label="Animation: a cloud of data points drops its outliers and duplicates and settles into a dot chart">
-  <canvas id="cv" aria-hidden="true"></canvas>
-  <div class="ph"><span>records.csv</span><button id="again" type="button">Run again</button></div>
-  <div class="meta" aria-hidden="true"><div class="c" id="mc">df = pd.read_csv("records.csv")</div><div id="mt"></div></div>
- </figure>
 </section>
 
 <section class="sec" id="about">
@@ -211,57 +197,6 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 {
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=t=>1-(1-t)**3,ezio=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,lerp=(a,b,t)=>a+(b-a)*t;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
-
-/* hero: records cloud -> dot chart, inside its own plot card */
-const plot=document.getElementById('plot'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-const mt=document.getElementById('mt'),mc=document.getElementById('mc'),again=document.getElementById('again');
-let G={},W=0,H=0,dots=[],NG=0,NB={o:0,d:0},R=3;
-function layout(){
- const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
- seed=7;dots=[];
- const small=W<520,cols=small?13:17;
- const x0=W*.1,x1=W*.9,y1=H*.74,top=H*.2;
- const gap=(x1-x0)/(cols-1),rowH=Math.min(gap,(y1-top)/11);R=Math.max(2.2,Math.min(4,gap*.24));G={x0:x0-gap*.6,x1:x1+gap*.6,y1,rowH};
- const cx=W*.5,cy=H*.46,sx=W*.2,sy=H*.15;
- const good=[];
- for(let c=0;c<cols;c++){const h=Math.max(2,Math.min(11,Math.round(2+c*(small?.55:.42)+Math.sin(c*1.3)*1.4+rnd()*1.3)));
-  for(let r=0;r<h;r++)good.push({tx:x0+c*gap,ty:y1-r*rowH,sx:cl(cx+gauss()*sx,W*.06,W*.94),sy:cl(cy+gauss()*sy,H*.16,H*.76),k:'g',del:c/cols*.3+rnd()*.06,ph:rnd()*6.28})}
- NG=good.length;dots=good.slice();
- const no=small?7:10,nd=small?6:8;NB={o:no,d:nd};
- for(let i=0;i<no;i++){const a=rnd()*6.28;dots.push({sx:cl(cx+Math.cos(a)*W*.38,W*.05,W*.95),sy:cl(cy+Math.sin(a)*H*.28,H*.14,H*.78),cx,cy,k:'o',ph:rnd()*6.28})}
- for(let i=0;i<nd;i++){const t=good[Math.floor(rnd()*good.length)];dots.push({tw:t,ox:(rnd()-.5)*R*3,oy:(rnd()-.5)*R*3,k:'d',ph:t.ph})}
-}
-let prog=0,shown=-1,t0=null;const DUR=3400;
-function draw(time){
- ctx.clearRect(0,0,W,H);const p=prog,ink='239,231,216';
- const mark=ez(cl(p/.22)),gone=ez(cl((p-.18)/.35));
- const wob=(1-cl(p*1.6))*R*1.1,ax=cl((p-.75)/.25);
- if(ax>0){ctx.lineWidth=1;for(const r of [0,4,8]){const y=G.y1+G.rowH*.6-r*G.rowH;ctx.strokeStyle=`rgba(${ink},${ax*(r?.07:.3)})`;ctx.beginPath();ctx.moveTo(G.x0,y);ctx.lineTo(G.x1,y);ctx.stroke()}}
- for(const d of dots){if(d.k!=='g')continue;const t=ezio(cl((p-.12-d.del)/.5));
-  const x=lerp(d.sx,d.tx,t)+Math.sin(time/900+d.ph)*wob,y=lerp(d.sy,d.ty,t)+Math.cos(time/1100+d.ph)*wob;d.x=x;d.y=y;
-  ctx.fillStyle=`rgba(${ink},${.45+.45*t})`;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill()}
- for(const d of dots){
-  if(d.k==='o'){if(gone>=1)continue;const push=1+gone*.25,x=lerp(d.cx,d.sx,push)+Math.sin(time/900+d.ph)*wob,y=lerp(d.cy,d.sy,push)+Math.cos(time/1000+d.ph)*wob,a=(1-gone)*.85;
-   ctx.strokeStyle=`rgba(${ink},${a})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.stroke();
-   if(mark>0){ctx.strokeStyle=`rgba(${ink},${a*.45*mark})`;ctx.beginPath();ctx.arc(x,y,R+4+mark*5,0,7);ctx.stroke()}}
-  else if(d.k==='d'){if(gone>=1)continue;const t=d.tw,m=gone,x=t.x+d.ox*(1-m),y=t.y+d.oy*(1-m),a=(1-m)*.7;
-   ctx.fillStyle=`rgba(${ink},${a*.55})`;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();
-   if(mark>0){ctx.strokeStyle=`rgba(${ink},${a*.6*mark})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,R+3+mark*3,0,7);ctx.stroke()}}
- }
- const st=p<.05?0:p<.3?1:p<.8?2:3;
- if(st!==shown){shown=st;
-  mc.textContent=['df = pd.read_csv("records.csv")','df[is_outlier | df.duplicated()]','df = df[~is_outlier].drop_duplicates()','df.shape'][st];
-  mt.innerHTML=st<3?`rows <i>${NG+NB.o+NB.d}</i> · outliers <i>${st<2?NB.o:0}</i> · duplicates <i>${st<2?NB.d:0}</i>`:`(<i>${NG}</i>, 4) · clean`;
-  again.style.opacity=st===3?1:0;again.tabIndex=st===3?0:-1}
-}
-let vis=false,ran=false;
-new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!ran){ran=true;t0=performance.now()+700}},{threshold:.5}).observe(plot);
-function loop(t){if(vis||prog<1){prog=reduce?1:t0===null?0:cl((t-t0)/DUR);draw(t)}requestAnimationFrame(loop)}
-again.addEventListener('click',()=>{t0=performance.now()+200;shown=-1});
-let lw=0;const rs=()=>{if(cv.clientWidth!==lw||!dots.length){lw=cv.clientWidth;layout()}};
-addEventListener('resize',rs);rs();requestAnimationFrame(loop);
 
 /* headings: raw string cleans itself once it scrolls in */
 const glyph='_.,;:#%0123456789abcdefNaN ';
