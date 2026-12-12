@@ -1,12 +1,14 @@
-/* aidenjajo.com: one stylesheet for the homepage and the case studies.
-   A resume in dark mode (coffee and sea glass): Newsreader for names and headings, IBM Plex Sans for everything you read.
-   One accent (sea-glass teal) for links and the skill highlight. Thin rules, no shadows, no effects. */
+/* aidenjajo.com case studies, matched to the homepage (Dec 2026):
+   near-black ground, cream ink, no accent colour. Inter Tight for words, JetBrains Mono for labels and numbers.
+   Thin rules, quiet motion, content flows in on scroll. */
 :root{
   color-scheme:dark;
-  --bg:#1c1815;--paper:#231e1a;--ink:#ece3d3;--mute:#a39886;--rule:#3a332c;--soft:#2a241f;
-  --accent:#7cc2b5;--accent-soft:rgba(124,194,181,.14);--plate:#f6efe3;
-  --serif:Newsreader,Georgia,"Times New Roman",serif;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#0c0b0a;--paper:#151412;--ink:#efe7d8;--mute:#9b9384;--dim:#5f594f;--rule:#2a2724;--soft:#151412;
+  --accent:#efe7d8;--accent-soft:rgba(239,231,216,.07);--plate:#efe7d8;
+  --serif:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.75,.15,1);
   /* names the case-study tables still reference inline */
   --color-border:var(--rule);--font-body:var(--sans);--color-text-light:var(--mute);
 }
@@ -171,7 +173,7 @@ strong,b{font-weight:600}
 .exec-cta-link svg{width:14px;height:14px}
 
 .callout{border-left:2px solid var(--accent);background:var(--paper);padding:14px 20px;margin:28px 0}
-.callout.warning{border-left-color:#b89470}
+.callout.warning{border-left-color:var(--mute)}
 .callout p:last-child{margin-bottom:0}
 .recommendation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0}
 .recommendation-card{border-top:1px solid var(--ink);padding-top:14px;font-size:15.5px}
@@ -224,3 +226,37 @@ table{font-size:15px;font-variant-numeric:tabular-nums;border-collapse:collapse}
   .block{padding:18px 0;break-inside:avoid}
 }
 .linklike{font:inherit;font-size:14px;color:var(--accent);background:none;border:0;padding:0 0 0 8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* =============== Dec 2026: match the black and cream homepage =============== */
+body{font-size:17px}
+a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+a:hover{text-decoration-color:var(--ink)}
+.side{background:var(--bg)}
+.side .name{font:600 18px/1.2 var(--sans);letter-spacing:-.01em}
+.toc p,.cs-eyebrow,.eyebrow,.exec-detail-label{font:400 12.5px/1.4 var(--mono);letter-spacing:0;text-transform:none;color:var(--dim)}
+.toc a.on{border-left-color:var(--ink)}
+.cs-title,.page-title{font:500 clamp(38px,5vw,64px)/1.02 var(--sans);letter-spacing:-.045em}
+.cs-sub,.page-lede{font-size:clamp(18px,1.6vw,21px)}
+.hero-stats{border-top-color:var(--rule)}
+.big-stat{font:400 clamp(44px,5.4vw,72px)/1 var(--sans);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.body h2{font:500 clamp(28px,3vw,38px)/1.08 var(--sans);letter-spacing:-.03em}
+.body h3{font:500 22px/1.25 var(--sans);letter-spacing:-.02em}
+.exec-finding,.recommendation-card{border-top-color:var(--rule)}
+.exec-stat{font:400 44px/1 var(--sans)!important;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.exec-tag{font:13px var(--mono);border-radius:999px;padding:5px 11px;background:none}
+.formula-block{font:400 16px/1.6 var(--mono);color:var(--ink)}
+.callout{border-left-color:var(--ink);border-radius:0 10px 10px 0}
+.tableau-viz{border-radius:14px;border:0;padding:14px}
+table{font-family:var(--sans)}
+td,th{font-variant-numeric:tabular-nums}
+.btn,.resume{border-radius:999px}
+.resume{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--rule);text-decoration:none}
+.resume:hover{border-color:var(--mute)}
+.cs-back{min-height:44px}
+.footer-inner{font-size:14px}
+/* content flows in from the sides, like the homepage */
+.js-flow .fl,.js-flow .fr,.js-flow .fb{opacity:0;transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.js-flow .fl{transform:translate3d(-48px,0,0)}.js-flow .fr{transform:translate3d(48px,0,0)}.js-flow .fb{transform:translate3d(0,40px,0)}
+.js-flow .in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js-flow .fl,.js-flow .fr,.js-flow .fb{opacity:1;transform:none}}
+@media print{.js-flow .fl,.js-flow .fr,.js-flow .fb{opacity:1;transform:none}}

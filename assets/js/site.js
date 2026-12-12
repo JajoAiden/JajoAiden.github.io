@@ -74,4 +74,26 @@
     window.addEventListener('afterprint', function () {
         document.querySelectorAll('details.entry').forEach(function (d) { d.open = d.dataset.wasOpen === 'true'; });
     });
+
+    // Case studies: headings, findings and charts flow in on scroll, like the homepage.
+    if (document.querySelector('.shell') && 'IntersectionObserver' in window &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var flow = [];
+        function mark(sel, cls) {
+            Array.prototype.forEach.call(document.querySelectorAll(sel), function (el, i) {
+                el.classList.add(typeof cls === 'function' ? cls(i) : cls); flow.push(el);
+            });
+        }
+        mark('.body section > h2', 'fl');
+        mark('.exec-finding, .recommendation-card', 'fb');
+        mark('.tableau-viz, .callout, .table-scroll', 'fb');
+        document.documentElement.classList.add('js-flow');
+        var fio = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); fio.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        flow.forEach(function (el) {
+            // anything already on screen at load shows immediately
+            if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); else fio.observe(el);
+        });
+    }
 })();
