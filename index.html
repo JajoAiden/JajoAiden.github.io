@@ -38,26 +38,26 @@ p{margin:0 0 1em}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* hero */
-.hero{position:relative;height:165svh}
-.stick{position:sticky;top:0;height:100svh;overflow:hidden}
-.stick canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hc{position:relative;z-index:2;height:100%;max-width:1180px;margin:0 auto;padding:110px max(5vw,16px) 64px;display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:clamp(56px,8.6vw,124px);line-height:.93;letter-spacing:-.05em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:92svh;max-width:calc(1180px + 2 * max(5vw,16px));margin:0 auto;padding:120px max(5vw,16px) 72px}
+.hero h1{font-size:clamp(56px,7.4vw,112px);line-height:.93;letter-spacing:-.05em}
 .lede{font-size:clamp(18px,1.6vw,21px);max-width:27em;margin:22px 0 0;color:color-mix(in srgb,var(--ink) 76%,var(--bg))}
 .words{display:flex;flex-wrap:wrap;gap:4px 16px;margin:20px 0 30px;font-size:clamp(20px,2.1vw,27px);letter-spacing:-.02em}
 .words b{font-weight:500}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-size:16px;text-decoration:none;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);transition:transform .3s var(--ease),border-color .3s}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-size:16px;text-decoration:none;border:1px solid var(--line);transition:transform .3s var(--ease),border-color .3s}
 .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
 .btn:active{transform:scale(.97)}
-.meta{position:absolute;z-index:2;right:max(5vw,16px);bottom:28px;font:12.5px/1.7 var(--mono);color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
-.meta .c{color:var(--dim)}
+.plot{position:relative;aspect-ratio:5/4;border:1px solid var(--line);border-radius:18px;background:var(--bg2);overflow:hidden}
+.plot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ph{position:absolute;z-index:2;inset:16px 18px auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font:12.5px var(--mono);color:var(--mute)}
+.ph button{all:unset;cursor:pointer;color:var(--mute);padding:6px 10px;margin:-6px -10px;border-radius:8px;transition:color .3s,opacity .4s}
+.ph button:hover{color:var(--ink)}.ph button:focus-visible{outline:2px solid var(--ink)}
+.meta{position:absolute;z-index:2;left:18px;right:18px;bottom:14px;font:12px/1.7 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+.meta .c{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta i{font-style:normal;color:var(--ink)}
-.cue{position:absolute;z-index:2;left:max(5vw,16px);bottom:28px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px;transition:opacity .4s}
-.cue span{width:1px;height:28px;background:var(--line);position:relative;overflow:hidden}
-.cue span::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ink);animation:cue 2.2s var(--ease) infinite}
-@keyframes cue{to{top:110%}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:112px;gap:40px}.plot{aspect-ratio:4/3}}
+@media(max-width:600px){.meta{font-size:11px}.ph{font-size:11.5px}}
 
 /* sections */
 .sec{padding:clamp(72px,9vw,128px) max(5vw,16px);border-top:1px solid var(--line)}
@@ -129,29 +129,28 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .gx b{position:absolute;top:4px;transform:translateX(-50%);font:400 11px var(--mono);color:var(--dim)}
 @media(max-width:600px){.sub{display:none}.tbl td:nth-child(3){padding-right:0!important}.tbl{font-size:15px}.tbl thead{display:none}.tbl tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.tbl td{display:flow-root;border:0;padding:3px 0;padding-inline-start:80px;text-align:start}.tbl td::before{content:attr(data-l);float:inline-start;width:72px;margin-inline-start:-80px;color:var(--dim);font:12px/2 var(--mono)}.tbl td:first-child{padding-inline-start:0}.tbl td:first-child::before{display:none}.tbl .num{text-align:start}.waf{grid-template-columns:repeat(30,minmax(0,1fr))}}
 @media(max-width:900px){
- .hc{justify-content:flex-start;padding-top:120px}
  .story,.figs,.edu{grid-template-columns:minmax(0,1fr)}
  .proj{grid-template-columns:minmax(0,1fr) auto}.proj p{grid-column:1/-1}
 }
-@media(max-width:600px){.nav a.l{display:none}.meta{font-size:11px;bottom:20px}.cue{display:none}.hero{height:150svh}}
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}.hero{height:auto}.stick{position:relative}}
+@media(max-width:600px){.nav a.l{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style>
 </head>
 <body>
 <nav class="nav"><a class="me" href="#top">Aiden Jajo</a><a class="l" href="#about">About</a><a class="l" href="#projects">Projects</a><a class="l" href="#experience">Experience</a><a class="l" href="#contact">Contact</a></nav>
 
 <section class="hero" id="top">
- <div class="stick">
-  <canvas id="cv" aria-hidden="true"></canvas>
-  <div class="hc">
-   <h1>Aiden<br>Jajo</h1>
-   <p class="lede">Data analyst in San Diego. Computer Science graduate from SDSU, now in the M.S. Big Data Analytics program.</p>
-   <div class="words"><b>Analytical.</b><b>Resourceful.</b><b>Driven.</b></div>
-   <div class="btns"><a class="btn p" href="#projects">See my work</a><a class="btn" href="/documents/resume.pdf">Resume (PDF)</a></div>
-  </div>
-  <div class="cue" id="cue"><span></span>Scroll</div>
-  <div class="meta" aria-hidden="true"><div class="c" id="mc">df = pd.read_csv("records.csv")</div><div id="mt"></div></div>
+ <div>
+  <h1>Aiden<br>Jajo</h1>
+  <p class="lede">Data analyst in San Diego. Computer Science graduate from SDSU, now in the M.S. Big Data Analytics program.</p>
+  <div class="words"><b>Analytical.</b><b>Resourceful.</b><b>Driven.</b></div>
+  <div class="btns"><a class="btn p" href="#projects">See my work</a><a class="btn" href="/documents/resume.pdf">Resume (PDF)</a></div>
  </div>
+ <figure class="plot" id="plot" style="margin:0" aria-label="Animation: a cloud of data points drops its outliers and duplicates and settles into a dot chart">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="ph"><span>records.csv</span><button id="again" type="button">Run again</button></div>
+  <div class="meta" aria-hidden="true"><div class="c" id="mc">df = pd.read_csv("records.csv")</div><div id="mt"></div></div>
+ </figure>
 </section>
 
 <section class="sec" id="about">
@@ -215,55 +214,52 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 
-/* hero: records cloud -> dot chart */
-const hero=document.getElementById('top'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-const mt=document.getElementById('mt'),mc=document.getElementById('mc'),cue=document.getElementById('cue');
+/* hero: records cloud -> dot chart, inside its own plot card */
+const plot=document.getElementById('plot'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const mt=document.getElementById('mt'),mc=document.getElementById('mc'),again=document.getElementById('again');
 let G={},W=0,H=0,dots=[],NG=0,NB={o:0,d:0},R=3;
 function layout(){
  const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
  seed=7;dots=[];
- const wide=W>900,cols=wide?18:15;
- const x0=wide?W*.5:W*.07,x1=wide?W*.94:W*.93,y1=wide?H*.84:H*.86,top=wide?H*.2:H*.6;
- const gap=(x1-x0)/(cols-1),rowH=Math.min(gap,(y1-top)/12);G={x0:x0-gap*.6,x1:x1+gap*.6,y1,rowH};R=Math.max(2,Math.min(4.2,gap*.26));
- const cx=wide?W*.7:W*.5,cy=wide?H*.5:H*.74,sx=wide?W*.2:W*.36,sy=wide?H*.26:H*.13;
+ const small=W<520,cols=small?13:17;
+ const x0=W*.1,x1=W*.9,y1=H*.74,top=H*.2;
+ const gap=(x1-x0)/(cols-1),rowH=Math.min(gap,(y1-top)/11);R=Math.max(2.2,Math.min(4,gap*.24));G={x0:x0-gap*.6,x1:x1+gap*.6,y1,rowH};
+ const cx=W*.5,cy=H*.46,sx=W*.2,sy=H*.15;
  const good=[];
- for(let c=0;c<cols;c++){const h=Math.max(2,Math.round(3+c*(wide?.45:.42)+Math.sin(c*1.3)*1.6+rnd()*1.4));
-  for(let r=0;r<h;r++){const d={tx:x0+c*gap,ty:y1-r*rowH,sx:cx+gauss()*sx,sy:cy+gauss()*sy,k:'g',del:c/cols*.35+rnd()*.08,ph:rnd()*6.28};good.push(d)}}
+ for(let c=0;c<cols;c++){const h=Math.max(2,Math.min(11,Math.round(2+c*(small?.55:.42)+Math.sin(c*1.3)*1.4+rnd()*1.3)));
+  for(let r=0;r<h;r++)good.push({tx:x0+c*gap,ty:y1-r*rowH,sx:cl(cx+gauss()*sx,W*.06,W*.94),sy:cl(cy+gauss()*sy,H*.16,H*.76),k:'g',del:c/cols*.3+rnd()*.06,ph:rnd()*6.28})}
  NG=good.length;dots=good.slice();
- const no=wide?11:8,nd=wide?9:7;NB={o:no,d:nd};
- for(let i=0;i<no;i++){const a=rnd()*6.28,rr=1.25+rnd()*.5;dots.push({sx:cx+Math.cos(a)*sx*rr*1.6,sy:cy+Math.sin(a)*sy*rr*1.8,cx,cy,k:'o',ph:rnd()*6.28})}
+ const no=small?7:10,nd=small?6:8;NB={o:no,d:nd};
+ for(let i=0;i<no;i++){const a=rnd()*6.28;dots.push({sx:cl(cx+Math.cos(a)*W*.38,W*.05,W*.95),sy:cl(cy+Math.sin(a)*H*.28,H*.14,H*.78),cx,cy,k:'o',ph:rnd()*6.28})}
  for(let i=0;i<nd;i++){const t=good[Math.floor(rnd()*good.length)];dots.push({tw:t,ox:(rnd()-.5)*R*3,oy:(rnd()-.5)*R*3,k:'d',ph:t.ph})}
 }
-let prog=0,shown=-1;
+let prog=0,shown=-1,t0=null;const DUR=3400;
 function draw(time){
  ctx.clearRect(0,0,W,H);const p=prog,ink='239,231,216';
- const mark=ez(cl(p/.25)),gone=ez(cl((p-.18)/.4));
- const wob=(1-cl(p*1.6))*R*1.2,ax=cl((p-.7)/.3);
- if(ax>0){ctx.lineWidth=1;for(const r of [0,4,8,12]){const y=G.y1+G.rowH*.6-r*G.rowH;ctx.strokeStyle=`rgba(${ink},${ax*(r?.07:.3)})`;ctx.beginPath();ctx.moveTo(G.x0,y);ctx.lineTo(G.x1,y);ctx.stroke()}}
+ const mark=ez(cl(p/.22)),gone=ez(cl((p-.18)/.35));
+ const wob=(1-cl(p*1.6))*R*1.1,ax=cl((p-.75)/.25);
+ if(ax>0){ctx.lineWidth=1;for(const r of [0,4,8]){const y=G.y1+G.rowH*.6-r*G.rowH;ctx.strokeStyle=`rgba(${ink},${ax*(r?.07:.3)})`;ctx.beginPath();ctx.moveTo(G.x0,y);ctx.lineTo(G.x1,y);ctx.stroke()}}
+ for(const d of dots){if(d.k!=='g')continue;const t=ezio(cl((p-.12-d.del)/.5));
+  const x=lerp(d.sx,d.tx,t)+Math.sin(time/900+d.ph)*wob,y=lerp(d.sy,d.ty,t)+Math.cos(time/1100+d.ph)*wob;d.x=x;d.y=y;
+  ctx.fillStyle=`rgba(${ink},${.45+.45*t})`;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill()}
  for(const d of dots){
-  if(d.k==='g'){const t=ezio(cl((p-.12-d.del)/.5));
-   const x=lerp(d.sx,d.tx,t)+Math.sin(time/900+d.ph)*wob,y=lerp(d.sy,d.ty,t)+Math.cos(time/1100+d.ph)*wob;d.x=x;d.y=y;
-   ctx.fillStyle=`rgba(${ink},${.5+.4*t})`;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill()}
- }
- for(const d of dots){
-  if(d.k==='o'){if(gone>=1)continue;const push=1+gone*.35,x=lerp(d.cx,d.sx,push)+Math.sin(time/900+d.ph)*wob,y=lerp(d.cy,d.sy,push)+Math.cos(time/1000+d.ph)*wob;
-   const a=(1-gone)*.85;ctx.strokeStyle=`rgba(${ink},${a})`;ctx.lineWidth=1.2;
-   ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.stroke();
+  if(d.k==='o'){if(gone>=1)continue;const push=1+gone*.25,x=lerp(d.cx,d.sx,push)+Math.sin(time/900+d.ph)*wob,y=lerp(d.cy,d.sy,push)+Math.cos(time/1000+d.ph)*wob,a=(1-gone)*.85;
+   ctx.strokeStyle=`rgba(${ink},${a})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.stroke();
    if(mark>0){ctx.strokeStyle=`rgba(${ink},${a*.45*mark})`;ctx.beginPath();ctx.arc(x,y,R+4+mark*5,0,7);ctx.stroke()}}
   else if(d.k==='d'){if(gone>=1)continue;const t=d.tw,m=gone,x=t.x+d.ox*(1-m),y=t.y+d.oy*(1-m),a=(1-m)*.7;
    ctx.fillStyle=`rgba(${ink},${a*.55})`;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();
    if(mark>0){ctx.strokeStyle=`rgba(${ink},${a*.6*mark})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,R+3+mark*3,0,7);ctx.stroke()}}
  }
- // caption
- const st=p<.08?0:p<.3?1:p<.75?2:3;
+ const st=p<.05?0:p<.3?1:p<.8?2:3;
  if(st!==shown){shown=st;
   mc.textContent=['df = pd.read_csv("records.csv")','df[is_outlier | df.duplicated()]','df = df[~is_outlier].drop_duplicates()','df.shape'][st];
   mt.innerHTML=st<3?`rows <i>${NG+NB.o+NB.d}</i> · outliers <i>${st<2?NB.o:0}</i> · duplicates <i>${st<2?NB.d:0}</i>`:`(<i>${NG}</i>, 4) · clean`;
-  cue.style.opacity=st?0:1}
+  again.style.opacity=st===3?1:0;again.tabIndex=st===3?0:-1}
 }
-function sync(){const span=hero.offsetHeight-innerHeight;prog=reduce?1:cl(scrollY/Math.max(1,span*.9))}
-let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(hero);
-function loop(t){if(vis){sync();draw(t)}requestAnimationFrame(loop)}
+let vis=false,ran=false;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!ran){ran=true;t0=performance.now()+700}},{threshold:.5}).observe(plot);
+function loop(t){if(vis||prog<1){prog=reduce?1:t0===null?0:cl((t-t0)/DUR);draw(t)}requestAnimationFrame(loop)}
+again.addEventListener('click',()=>{t0=performance.now()+200;shown=-1});
 let lw=0;const rs=()=>{if(cv.clientWidth!==lw||!dots.length){lw=cv.clientWidth;layout()}};
 addEventListener('resize',rs);rs();requestAnimationFrame(loop);
 
